@@ -222,7 +222,7 @@
     /* Off-screen A4 TH Sarabun PDF Render Staging */
     #pdfStage {
       position: fixed; left: -9999px; top: 0;
-      width: 794px; /* A4 Portrait at 96dpi */
+      width: 794px;
       background: #fff;
       font-family: 'Sarabun', sans-serif !important;
       color: #000;
@@ -236,30 +236,13 @@
       box-sizing: border-box;
     }
     .a4-page * { font-family: 'Sarabun', sans-serif !important; }
-    .a4-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin: 0 0 10px;
-      color: #000;
-    }
-    .a4-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      table-layout: fixed;
-    }
+    .a4-title { font-size: 18px; font-weight: 700; margin: 0 0 10px; color: #000; }
+    .a4-table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
     .a4-table th, .a4-table td {
-      border: 1px solid #222;
-      padding: 6px 5px;
-      text-align: center;
-      vertical-align: middle;
-      word-wrap: break-word;
+      border: 1px solid #222; padding: 6px 5px;
+      text-align: center; vertical-align: middle; word-wrap: break-word;
     }
-    .a4-table th {
-      background: #F3F4F6;
-      font-weight: 700;
-      font-size: 13px;
-    }
+    .a4-table th { background: #F3F4F6; font-weight: 700; font-size: 13px; }
     .a4-table td.left { text-align: left; }
     .a4-sig-img { max-height: 30px; max-width: 82px; display: block; margin: 0 auto 2px; }
   </style>
@@ -325,13 +308,13 @@
         </select>
       </div>
       <div class="form-group">
-        <label class="form-label">เลือกแผนก (Module)</label>
+        <label class="form-label">เลือกแผนก</label>
         <select id="add-dept">
-          <option value="ER">ER (สีเหลือง)</option>
-          <option value="LR">LR (สีเขียว)</option>
-          <option value="IPD ชาย">IPD ชาย (สีม่วง)</option>
-          <option value="IPD หญิง">IPD หญิง (สีชมพู)</option>
-          <option value="OPD">OPD (สีฟ้า)</option>
+          <option value="ER">ER</option>
+          <option value="LR">LR</option>
+          <option value="IPD ชาย">IPD ชาย</option>
+          <option value="IPD หญิง">IPD หญิง</option>
+          <option value="OPD">OPD</option>
         </select>
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
@@ -691,7 +674,7 @@
     renderHome();
   }
 
-  function openCallAction(id) { state.selectedCallId = id; switchTab('respond'); }
+  function openCallAction(id) { state.selectedCallId = String(id).trim(); switchTab('respond'); }
 
   let sigCanvas, sigCtx, drawing = false, hasDrawn = false;
   function initSignaturePad() {
@@ -726,8 +709,23 @@
       }</div>`;
       return;
     }
-    const item = state.oncalls.find(x => x.id === id);
-    if (!item) { box.innerHTML = `<div class="glass-card">ไม่พบรายการรหัส ${id}</div>`; return; }
+
+    const cleanId = String(id || '').trim();
+    const item = state.oncalls.find(x => String(x.id || '').trim() === cleanId);
+    if (!item) {
+      if (state.isSyncing) {
+        box.innerHTML = `<div class="glass-card" style="text-align:center; padding:28px 16px;">
+          <i class="fa-solid fa-spinner fa-spin" style="font-size:22px; margin-bottom:8px;"></i>
+          <div>กำลังดึงข้อมูลรายการ #${cleanId} จากฐานข้อมูล...</div>
+        </div>`;
+        return;
+      }
+      box.innerHTML = `<div class="glass-card" style="text-align:center;">
+        <div style="margin-bottom:10px;">ไม่พบรายการรหัส <strong>${cleanId}</strong></div>
+        <button class="btn btn-yellow" onclick="syncFromCloud(true)">ลองดึงข้อมูลใหม่อีกครั้ง</button>
+      </div>`;
+      return;
+    }
 
     const infoHtml = `
       <div class="detail-grid" style="margin:10px 0 14px; background:#fff; padding:12px; border-radius:16px;">
@@ -757,7 +755,7 @@
             <div class="sig-wrap"><canvas id="sigPad" class="sig-pad"></canvas></div>
           </div>
           <button class="btn btn-dark" onclick="submitAccept('${item.id}')"><i class="fa-solid fa-check"></i> ยืนยันรับ & สร้างใบตอบรับ</button>
-          <button class="btn btn-soft" style="margin-top:8px;" onclick="openReceiptModal(state.oncalls.find(x=>x.id==='${item.id}'), 'CALL')">ดูใบเรียก On Call</button>
+          <button class="btn btn-soft" style="margin-top:8px;" onclick="openReceiptModal(state.oncalls.find(x=>String(x.id).trim()==='${cleanId}'), 'CALL')">ดูใบเรียก On Call</button>
         </div>`;
       setTimeout(initSignaturePad, 60);
     } else if (item.status === 'ACCEPTED') {
@@ -778,7 +776,7 @@
             <div class="sig-wrap"><canvas id="sigPad" class="sig-pad"></canvas></div>
           </div>
           <button class="btn btn-dark" onclick="submitHeadConfirm('${item.id}')"><i class="fa-solid fa-shield-check"></i> หัวหน้ายืนยันอนุมัติ</button>
-          <button class="btn btn-soft" style="margin-top:8px;" onclick="openReceiptModal(state.oncalls.find(x=>x.id==='${item.id}'), 'ACCEPT')">ดูใบตอบรับ On Call</button>
+          <button class="btn btn-soft" style="margin-top:8px;" onclick="openReceiptModal(state.oncalls.find(x=>String(x.id).trim()==='${cleanId}'), 'ACCEPT')">ดูใบตอบรับ On Call</button>
         </div>`;
       setTimeout(initSignaturePad, 60);
     } else {
@@ -787,14 +785,14 @@
           <span class="status-badge status-CONFIRMED">ยืนยันเสร็จสมบูรณ์แล้ว</span>
           <h3 style="margin:10px 0 4px;">${item.role} • ${item.dept}</h3>
           ${infoHtml}
-          <button class="btn btn-yellow" onclick="openReceiptModal(state.oncalls.find(x=>x.id==='${item.id}'), 'ACCEPT')">เปิดใบตอบรับ On Call (แชร์/PNG)</button>
+          <button class="btn btn-yellow" onclick="openReceiptModal(state.oncalls.find(x=>String(x.id).trim()==='${cleanId}'), 'ACCEPT')">เปิดใบตอบรับ On Call (แชร์/PNG)</button>
         </div>`;
     }
   }
 
   function submitAccept(id) {
     if (!hasDrawn) { showToast('กรุณาลงลายมือชื่อก่อนยืนยัน'); return; }
-    const item = state.oncalls.find(x => x.id === id);
+    const item = state.oncalls.find(x => String(x.id).trim() === String(id).trim());
     item.status = 'ACCEPTED';
     item.accepterName = document.getElementById('resp-name').value;
     item.accepterSign = sigCanvas.toDataURL('image/png');
@@ -808,7 +806,7 @@
 
   function submitHeadConfirm(id) {
     if (!hasDrawn) { showToast('กรุณาลงลายมือชื่อหัวหน้า'); return; }
-    const item = state.oncalls.find(x => x.id === id);
+    const item = state.oncalls.find(x => String(x.id).trim() === String(id).trim());
     item.status = 'CONFIRMED';
     item.headConfirmName = document.getElementById('confirm-head-name').value;
     item.headConfirmSign = sigCanvas.toDataURL('image/png');
@@ -854,7 +852,6 @@
   }
   function closeModal() { document.getElementById('receiptModal').classList.remove('open'); }
 
-  // แชร์ทั้งรูป PNG และลิงก์พร้อมกันผ่าน Web Share API
   async function shareImageAndLink() {
     try {
       const canvas = await html2canvas(document.getElementById('receiptCapture'), { scale: 2, backgroundColor: '#FFFDF8' });
@@ -951,7 +948,6 @@
     showToast('ส่งออกไฟล์ Sheet (CSV) แล้ว');
   }
 
-  // ส่งออก PDF A4 แนวตั้ง ฟอนต์ TH Sarabun (Sarabun) แบ่งหน้าอัตโนมัติตามภาพต้นแบบ
   async function exportPDF() {
     const data = getFilteredReportRows();
     if (!data.length) { showToast('ไม่มีข้อมูลสำหรับออกรายงาน'); return; }
@@ -1077,7 +1073,14 @@
     showToast('ลบรายชื่อออกจาก Google Sheets แล้ว');
   }
 
-  function renderAll() { renderHome(); renderReports(); renderSettings(); }
+  function renderAll() {
+    renderHome();
+    renderReports();
+    renderSettings();
+    if (!document.getElementById('view-respond').classList.contains('hidden')) {
+      renderRespondView(state.selectedCallId);
+    }
+  }
 
   document.querySelectorAll('#homeRoleChips .chip').forEach(btn => {
     btn.onclick = () => {
@@ -1090,18 +1093,22 @@
 
   // Init & Real-time Auto Sync
   document.getElementById('add-date').value = new Date().toISOString().split('T')[0];
-  renderHome();
-  syncFromCloud(false);
+  const params = new URLSearchParams(window.location.search);
+  const linkId = params.get('id');
+
+  if (linkId) {
+    state.selectedCallId = linkId.trim();
+    switchTab('respond');
+    syncFromCloud(false);
+  } else {
+    renderHome();
+    syncFromCloud(false);
+  }
+
   setInterval(() => syncFromCloud(false), 15000);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) syncFromCloud(false);
   });
-
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('id')) {
-    state.selectedCallId = params.get('id');
-    switchTab('respond');
-  }
 </script>
 </body>
 </html>
