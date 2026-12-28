@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ON calling — ระบบเรียกและตอบรับเวร On Call</title>
-  <!-- Google Sans Font -->
+  <title>ON calling — KHONSAN HOSPITAL</title>
+  <!-- Google Sans & TH Sarabun (Sarabun) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Icons & Libraries -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -16,26 +16,20 @@
   <style>
     :root {
       --bg-cream: #F7F5EE;
-      --surface: rgba(255, 253, 248, 0.86);
+      --surface: rgba(255, 253, 248, 0.88);
       --surface-solid: #FFFDF8;
       --charcoal: #222325;
       --muted: #70727A;
       --border: rgba(34, 35, 37, 0.08);
       --radius-xl: 26px;
-      --radius-lg: 20px;
       --shadow-glass: 0 12px 30px rgba(34, 35, 37, 0.06);
 
-      /* Department Color Themes */
-      --dept-ER: #F5B700;
-      --dept-ER-bg: #FFF6CC;
-      --dept-LR: #10B981;
-      --dept-LR-bg: #D9F7EC;
-      --dept-IPDชาย: #8B5CF6;
-      --dept-IPDชาย-bg: #EDE7FE;
-      --dept-IPDหญิง: #EC4899;
-      --dept-IPDหญิง-bg: #FCE4F1;
-      --dept-OPD: #0EA5E9;
-      --dept-OPD-bg: #DCF2FD;
+      /* Department Themes */
+      --dept-ER: #F5B700; --dept-ER-bg: #FFF6CC;
+      --dept-LR: #10B981; --dept-LR-bg: #D9F7EC;
+      --dept-IPDชาย: #8B5CF6; --dept-IPDชาย-bg: #EDE7FE;
+      --dept-IPDหญิง: #EC4899; --dept-IPDหญิง-bg: #FCE4F1;
+      --dept-OPD: #0EA5E9; --dept-OPD-bg: #DCF2FD;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: 'Google Sans', sans-serif; }
@@ -52,20 +46,9 @@
       justify-content: center;
     }
 
-    .app-shell {
-      width: 100%;
-      max-width: 480px;
-      min-height: 100vh;
-      position: relative;
-      padding: 18px 16px 104px;
-    }
+    .app-shell { width: 100%; max-width: 480px; min-height: 100vh; position: relative; padding: 18px 16px 104px; }
 
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge {
       width: 42px; height: 42px; border-radius: 14px;
@@ -74,7 +57,10 @@
       box-shadow: 0 6px 16px rgba(34,35,37,0.18);
     }
     .brand h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
-    .brand p { margin: 0; font-size: 11px; color: var(--muted); }
+    .brand p { margin: 0; font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #10B981; display: inline-block; box-shadow: 0 0 0 3px rgba(16,185,129,0.2); }
+    .live-dot.off { background: #F59E0B; box-shadow: 0 0 0 3px rgba(245,158,11,0.2); }
+
     .icon-btn {
       width: 38px; height: 38px; border-radius: 50%;
       border: 1px solid var(--border); background: var(--surface);
@@ -83,34 +69,17 @@
     }
 
     .glass-card {
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255,255,255,0.9);
-      border-radius: var(--radius-xl);
-      padding: 16px;
-      box-shadow: var(--shadow-glass);
-      margin-bottom: 14px;
+      background: var(--surface); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.9); border-radius: var(--radius-xl);
+      padding: 16px; box-shadow: var(--shadow-glass); margin-bottom: 14px;
     }
 
     /* Department Modules Grid */
-    .dept-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-      margin-bottom: 14px;
-    }
+    .dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 14px; }
     .dept-mod {
-      border-radius: 20px;
-      padding: 12px 10px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: 0.2s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 78px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+      border-radius: 20px; padding: 12px 10px; border: 2px solid transparent;
+      cursor: pointer; transition: 0.2s; display: flex; flex-direction: column;
+      justify-content: space-between; min-height: 76px; box-shadow: 0 6px 16px rgba(0,0,0,0.04);
     }
     .dept-mod.active { border-color: var(--charcoal); transform: translateY(-2px); }
     .dept-mod .mod-title { font-size: 14px; font-weight: 700; }
@@ -122,36 +91,21 @@
     .dept-mod[data-dept="IPD หญิง"] { background: var(--dept-IPDหญิง-bg); color: #831843; }
     .dept-mod[data-dept="OPD"] { background: var(--dept-OPD-bg); color: #0C4A6E; }
 
-    .dept-pill {
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      display: inline-block;
-    }
+    .dept-pill { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
     .pill-ER { background: var(--dept-ER-bg); color: #8A6300; }
     .pill-LR { background: var(--dept-LR-bg); color: #047857; }
     .pill-IPDชาย { background: var(--dept-IPDชาย-bg); color: #5B21B6; }
     .pill-IPDหญิง { background: var(--dept-IPDหญิง-bg); color: #BE185D; }
     .pill-OPD { background: var(--dept-OPD-bg); color: #0369A1; }
 
-    /* Stat Bars */
-    .stat-bars {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px;
-    }
-    .stat-pill {
-      padding: 9px 10px; border-radius: 14px; font-size: 11px; font-weight: 500;
-      display: flex; flex-direction: column;
-    }
+    .stat-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .stat-pill { padding: 9px 10px; border-radius: 14px; font-size: 11px; font-weight: 500; display: flex; flex-direction: column; }
     .stat-pill span { font-size: 19px; font-weight: 700; line-height: 1.15; }
     .pill-dark { background: var(--charcoal); color: #fff; }
     .pill-yellow { background: #FFE066; color: var(--charcoal); }
     .pill-light { background: #EFECE3; color: var(--charcoal); }
 
-    /* Role Chips */
-    .chip-row {
-      display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none;
-    }
+    .chip-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
     .chip-row::-webkit-scrollbar { display: none; }
     .chip {
       border: 1px solid var(--border); background: var(--surface-solid);
@@ -160,15 +114,10 @@
     }
     .chip.active { background: var(--charcoal); color: #FFE066; border-color: var(--charcoal); }
 
-    /* Call Item Card */
     .call-item {
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--charcoal);
-      border-radius: 20px;
-      padding: 14px 15px;
-      margin-bottom: 12px;
-      cursor: pointer;
+      background: var(--surface-solid); border: 1px solid var(--border);
+      border-left: 5px solid var(--charcoal); border-radius: 20px;
+      padding: 14px 15px; margin-bottom: 12px; cursor: pointer;
       box-shadow: 0 6px 18px rgba(0,0,0,0.03);
     }
     .call-item.dept-border-ER { border-left-color: var(--dept-ER); }
@@ -177,28 +126,19 @@
     .call-item.dept-border-IPDหญิง { border-left-color: var(--dept-IPDหญิง); }
     .call-item.dept-border-OPD { border-left-color: var(--dept-OPD); }
 
-    .call-item-head {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px;
-    }
-    .status-badge {
-      padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
-    }
+    .call-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+    .status-badge { padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 600; }
     .status-WAITING { background: #FFF5E0; color: #C9820A; }
     .status-ACCEPTED { background: #E3F0FF; color: #1967D2; }
     .status-CONFIRMED { background: #E6F7EF; color: #1F9D68; }
 
     .detail-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px 10px;
-      padding-top: 9px;
-      border-top: 1px dashed rgba(34,35,37,0.12);
-      font-size: 12.5px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 7px 10px;
+      padding-top: 9px; border-top: 1px dashed rgba(34,35,37,0.12); font-size: 12.5px;
     }
     .detail-grid .lbl { font-size: 10.5px; color: var(--muted); display: block; }
     .detail-grid .val { font-weight: 600; color: var(--charcoal); }
 
-    /* Form Controls */
     .form-group { margin-bottom: 12px; }
     .form-label { font-size: 12px; font-weight: 600; margin-bottom: 5px; display: block; }
     input, select, textarea {
@@ -215,10 +155,10 @@
     }
     .btn-dark { background: var(--charcoal); color: #fff; }
     .btn-yellow { background: #FFE066; color: var(--charcoal); }
+    .btn-green { background: #10B981; color: #fff; }
     .btn-soft { background: #EFECE3; color: var(--charcoal); }
     .btn-danger { background: #FEE2E2; color: #B91C1C; }
 
-    /* Bottom Navigator */
     .bottom-nav {
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
       width: calc(100% - 28px); max-width: 452px;
@@ -235,24 +175,15 @@
     .nav-btn i { font-size: 16px; }
     .nav-btn.active { background: #FFE066; color: var(--charcoal); font-weight: 700; }
 
-    /* Signature Pad */
-    .sig-wrap {
-      background: #fff; border: 1.5px dashed rgba(34,35,37,0.25);
-      border-radius: 16px; overflow: hidden; touch-action: none;
-    }
+    .sig-wrap { background: #fff; border: 1.5px dashed rgba(34,35,37,0.25); border-radius: 16px; overflow: hidden; touch-action: none; }
     canvas.sig-pad { width: 100%; height: 150px; display: block; }
 
-    /* Receipt Styling */
     .receipt-box {
       background: #FFFDF8; border-radius: 22px; padding: 20px 18px;
       border: 1px solid rgba(34,35,37,0.12); color: var(--charcoal);
       font-size: 13px; overflow: hidden;
     }
-    .receipt-banner {
-      margin: -20px -18px 14px;
-      padding: 14px 18px;
-      text-align: center;
-    }
+    .receipt-banner { margin: -20px -18px 14px; padding: 14px 18px; text-align: center; }
     .receipt-row {
       display: flex; justify-content: space-between; align-items: flex-start;
       gap: 12px; padding: 6px 0; border-bottom: 1px dotted rgba(34,35,37,0.1);
@@ -265,24 +196,13 @@
       border-top: 1.5px dashed rgba(34,35,37,0.22);
     }
 
-    /* History Dark Panel */
-    .history-dark-panel {
-      background: #232426; color: #fff; border-radius: 26px; padding: 18px; margin-top: 10px;
-    }
-    .hist-card {
-      background: rgba(255,255,255,0.06);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 10px;
-      cursor: pointer;
-    }
+    .history-dark-panel { background: #232426; color: #fff; border-radius: 26px; padding: 18px; margin-top: 10px; }
+    .hist-card { background: rgba(255,255,255,0.06); border-radius: 16px; padding: 12px; margin-bottom: 10px; cursor: pointer; }
     .hist-card:last-child { margin-bottom: 0; }
 
-    /* Modal & Toast */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.52);
-      backdrop-filter: blur(6px); display: none; align-items: center;
-      justify-content: center; padding: 16px; z-index: 100;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.52); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
     }
     .modal-backdrop.open { display: flex; }
     .modal-body {
@@ -298,11 +218,56 @@
       box-shadow: 0 10px 24px rgba(0,0,0,0.2);
     }
     .toast.show { opacity: 1; top: 24px; }
+
+    /* Off-screen A4 TH Sarabun PDF Render Staging */
+    #pdfStage {
+      position: fixed; left: -9999px; top: 0;
+      width: 794px; /* A4 Portrait at 96dpi */
+      background: #fff;
+      font-family: 'Sarabun', sans-serif !important;
+      color: #000;
+    }
+    .a4-page {
+      width: 794px;
+      min-height: 1122px;
+      padding: 36px 32px;
+      background: #fff;
+      font-family: 'Sarabun', sans-serif !important;
+      box-sizing: border-box;
+    }
+    .a4-page * { font-family: 'Sarabun', sans-serif !important; }
+    .a4-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: #000;
+    }
+    .a4-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      table-layout: fixed;
+    }
+    .a4-table th, .a4-table td {
+      border: 1px solid #222;
+      padding: 6px 5px;
+      text-align: center;
+      vertical-align: middle;
+      word-wrap: break-word;
+    }
+    .a4-table th {
+      background: #F3F4F6;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .a4-table td.left { text-align: left; }
+    .a4-sig-img { max-height: 30px; max-width: 82px; display: block; margin: 0 auto 2px; }
   </style>
 </head>
 <body>
 
 <div class="toast" id="toast">บันทึกเรียบร้อย</div>
+<div id="pdfStage"></div>
 
 <div class="app-shell">
   <!-- Header -->
@@ -311,16 +276,16 @@
       <div class="brand-badge"><i class="fa-solid fa-bell-concierge"></i></div>
       <div>
         <h1>ON calling</h1>
-        <p id="dbStatusText">Local Mode (พร้อมเชื่อม Google Sheets)</p>
+        <p><span class="live-dot off" id="liveDot"></span> <span id="dbStatusText">กำลังเชื่อมต่อฐานข้อมูล...</span></p>
       </div>
     </div>
     <div style="display:flex; gap:8px;">
-      <button class="icon-btn" onclick="syncFromCloud()" title="ซิงค์ข้อมูล"><i class="fa-solid fa-rotate"></i></button>
+      <button class="icon-btn" onclick="syncFromCloud(true)" title="ซิงค์ทันที"><i class="fa-solid fa-rotate"></i></button>
       <button class="icon-btn" onclick="switchTab('settings')" title="ตั้งค่า"><i class="fa-solid fa-sliders"></i></button>
     </div>
   </header>
 
-  <!-- VIEW 1: HOME (Department Modules First) -->
+  <!-- VIEW 1: HOME -->
   <section id="view-home">
     <div style="font-size:13px; font-weight:600; color:var(--muted); margin-bottom:8px;">เลือก Module แผนก</div>
     <div class="dept-grid" id="homeDeptModules"></div>
@@ -377,11 +342,11 @@
         <div class="form-group">
           <label class="form-label">เวร</label>
           <select id="add-shift">
-            <option value="ดึก">ดึก</option>
-            <option value="เช้า">เช้า</option>
-            <option value="บ่าย">บ่าย</option>
-            <option value="BD เช้า">BD เช้า</option>
-            <option value="BD บ่าย">BD บ่าย</option>
+            <option value="ดึก">ดึก (00.00-08.00 น.)</option>
+            <option value="เช้า">เช้า (08.00-16.00 น.)</option>
+            <option value="บ่าย">บ่าย (16.00-24.00 น.)</option>
+            <option value="BD เช้า">BD เช้า (08.00-16.00 น.)</option>
+            <option value="BD บ่าย">BD บ่าย (16.00-24.00 น.)</option>
           </select>
         </div>
       </div>
@@ -406,16 +371,41 @@
 
   <!-- VIEW 4: HISTORY & REPORTS -->
   <section id="view-reports" class="hidden">
-    <div class="glass-card" style="text-align:center;">
-      <div style="font-size:16px; font-weight:700; margin-bottom:4px;">อัตราการยืนยันสำเร็จ</div>
-      <svg viewBox="0 0 200 110" width="210">
-        <path d="M20,100 A80,80 0 0,1 180,100" fill="none" stroke="#232426" stroke-width="20" stroke-linecap="round"/>
-        <path id="gaugeArc" d="M20,100 A80,80 0 0,1 180,100" fill="none" stroke="#FFE066" stroke-width="20" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251"/>
-        <text x="100" y="88" text-anchor="middle" font-size="28" font-weight="700" fill="#222325" id="gaugePct">0%</text>
-      </svg>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px;">
+    <div class="glass-card">
+      <div style="text-align:center;">
+        <div style="font-size:16px; font-weight:700; margin-bottom:2px;">ออกรายงานตาราง On Call</div>
+        <svg viewBox="0 0 200 105" width="190">
+          <path d="M20,95 A80,80 0 0,1 180,95" fill="none" stroke="#232426" stroke-width="18" stroke-linecap="round"/>
+          <path id="gaugeArc" d="M20,95 A80,80 0 0,1 180,95" fill="none" stroke="#FFE066" stroke-width="18" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251"/>
+          <text x="100" y="84" text-anchor="middle" font-size="26" font-weight="700" fill="#222325" id="gaugePct">0%</text>
+        </svg>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+        <div>
+          <label class="form-label" style="font-size:11px;">เดือนที่ออกรายงาน</label>
+          <select id="rep-month">
+            <option value="ALL">ทุกเดือน</option>
+            <option value="01">มกราคม</option><option value="02">กุมภาพันธ์</option>
+            <option value="03">มีนาคม</option><option value="04">เมษายน</option>
+            <option value="05">พฤษภาคม</option><option value="06">มิถุนายน</option>
+            <option value="07">กรกฎาคม</option><option value="08">สิงหาคม</option>
+            <option value="09">กันยายน</option><option value="10">ตุลาคม</option>
+            <option value="11">พฤศจิกายน</option><option value="12">ธันวาคม</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" style="font-size:11px;">แผนก</label>
+          <select id="rep-dept">
+            <option value="ALL">ทุกแผนก</option>
+            <option value="ER">ER</option><option value="LR">LR</option>
+            <option value="IPD ชาย">IPD ชาย</option><option value="IPD หญิง">IPD หญิง</option>
+            <option value="OPD">OPD</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <button class="btn btn-yellow" onclick="exportCSV()"><i class="fa-solid fa-file-excel"></i> ไฟล์ Sheet (CSV)</button>
-        <button class="btn btn-dark" onclick="exportPDF()"><i class="fa-solid fa-file-pdf"></i> ไฟล์ PDF</button>
+        <button class="btn btn-dark" onclick="exportPDF()"><i class="fa-solid fa-file-pdf"></i> PDF A4 (TH Sarabun)</button>
       </div>
     </div>
 
@@ -431,10 +421,10 @@
   <!-- VIEW 5: SETTINGS & DATABASE -->
   <section id="view-settings" class="hidden">
     <div class="glass-card" style="background:linear-gradient(145deg,#FFF4BF,#FFE066);">
-      <h3 style="margin:0 0 6px; font-size:16px;"><i class="fa-solid fa-database"></i> ฐานข้อมูล Google Sheets</h3>
-      <p style="margin:0 0 10px; font-size:12px;">วาง Web App URL จาก Google Apps Script เพื่อซิงค์ข้อมูลและตั้งค่า</p>
+      <h3 style="margin:0 0 6px; font-size:16px;"><i class="fa-solid fa-database"></i> ฐานข้อมูล Google Sheets (Real-time)</h3>
+      <p style="margin:0 0 10px; font-size:12px;">ฝัง URL ไว้ในโค้ดแล้ว (สามารถปรับเปลี่ยนชั่วคราวได้ที่นี่)</p>
       <input type="text" id="setting-gas-url" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:8px;" />
-      <button class="btn btn-dark" onclick="saveGasUrl()">บันทึกและซิงค์ข้อมูล</button>
+      <button class="btn btn-dark" onclick="saveGasUrl()">บันทึกและซิงค์ข้อมูลทันที</button>
     </div>
 
     <div class="glass-card">
@@ -472,18 +462,36 @@
 <div class="modal-backdrop" id="receiptModal">
   <div class="modal-body">
     <div id="receiptCapture" class="receipt-box"></div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
+    <button class="btn btn-green" style="margin-top:12px;" onclick="shareImageAndLink()">
+      <i class="fa-solid fa-share-nodes"></i> แชร์ (ทั้งภาพ + ลิงก์)
+    </button>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
       <button class="btn btn-yellow" onclick="downloadReceiptPNG()"><i class="fa-solid fa-download"></i> โหลด PNG</button>
-      <button class="btn btn-dark" onclick="copyImageAndLink()"><i class="fa-solid fa-copy"></i> คัดลอกรูป+ลิงก์</button>
+      <button class="btn btn-dark" onclick="copyLinkOnly()"><i class="fa-solid fa-link"></i> คัดลอกลิงก์</button>
     </div>
-    <button class="btn btn-soft" style="margin-top:8px;" onclick="copyLinkOnly()"><i class="fa-solid fa-link"></i> คัดลอกเฉพาะลิงก์</button>
     <button class="btn btn-soft" style="margin-top:8px;" onclick="closeModal()">ปิดหน้าต่าง</button>
   </div>
 </div>
 
 <script>
+  /**
+   * ========================================================
+   * 1. ใส่ Web App URL จาก Google Apps Script ตรงนี้ได้เลยครับ
+   *    ทุกคนที่เปิดเว็บจะเชื่อมฐานข้อมูลและซิงค์เรียลไทม์อัตโนมัติ
+   * ========================================================
+   */
+  const HARDCODED_GAS_URL = 'https://script.google.com/macros/s/AKfycbx-cZ6mYjt43YXJtYiW3YHQ1Vtd_zGw8WJ2ikLyuhGC84FQOTebf6PbPBwnQfXF7Cht/exec';
+
   const DEPTS = ['ER', 'LR', 'IPD ชาย', 'IPD หญิง', 'OPD'];
   const TH_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+  const TH_MONTHS_FULL = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+  const SHIFT_TIMES = {
+    'ดึก': '00.00-08.00 น.',
+    'เช้า': '08.00-16.00 น.',
+    'บ่าย': '16.00-24.00 น.',
+    'BD เช้า': '08.00-16.00 น.',
+    'BD บ่าย': '16.00-24.00 น.'
+  };
   const DEPT_STYLES = {
     'ER': { cls: 'ER', bg: '#FFF6CC', fg: '#6B4D00' },
     'LR': { cls: 'LR', bg: '#D9F7EC', fg: '#065F46' },
@@ -494,10 +502,10 @@
 
   function deptClass(dept) { return (DEPT_STYLES[dept] && DEPT_STYLES[dept].cls) || 'ER'; }
 
-  // แปลงวันที่เป็น วว ด.ด. ปปปป (เช่น 28 ธ.ค. 2569)
   function formatThaiDate(isoStr) {
     if (!isoStr) return '-';
-    const parts = String(isoStr).split('-');
+    const s = String(isoStr).split('T')[0];
+    const parts = s.split('-');
     if (parts.length !== 3) return isoStr;
     const y = parseInt(parts[0], 10) + 543;
     const m = parseInt(parts[1], 10) - 1;
@@ -505,8 +513,14 @@
     return `${String(d).padStart(2, '0')} ${TH_MONTHS[m] || ''} ${y}`;
   }
 
+  function isConfiguredGasUrl(url) {
+    return url && url.startsWith('https://script.google.com/') && !url.includes('YOUR_SCRIPT_ID');
+  }
+
+  const initialUrl = localStorage.getItem('oncall_gas_url') || (isConfiguredGasUrl(HARDCODED_GAS_URL) ? HARDCODED_GAS_URL : '');
+
   let state = {
-    gasUrl: localStorage.getItem('oncall_gas_url') || '',
+    gasUrl: initialUrl,
     oncalls: JSON.parse(localStorage.getItem('oncall_data') || '[]'),
     staff: JSON.parse(localStorage.getItem('oncall_staff') || JSON.stringify([
       { id: 'S1', name: 'พว.ภูวนัย จุลนัน', role: 'พยาบาล' },
@@ -528,14 +542,21 @@
     filterDept: 'ALL',
     activeReceiptUrl: '',
     activeReceiptTitle: 'oncall-receipt',
-    selectedCallId: null
+    activeShareText: '',
+    selectedCallId: null,
+    isSyncing: false
   };
 
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
     t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2400);
+    setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  function setOnlineUI(online, text) {
+    document.getElementById('liveDot').classList.toggle('off', !online);
+    document.getElementById('dbStatusText').textContent = text;
   }
 
   function persistLocal() {
@@ -545,31 +566,43 @@
   }
 
   async function apiPost(payload) {
-    if (!state.gasUrl) return;
+    if (!isConfiguredGasUrl(state.gasUrl)) return;
     try {
       await fetch(state.gasUrl, {
         method: 'POST', mode: 'no-cors',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
+      setTimeout(() => syncFromCloud(false), 1200);
     } catch (e) { console.warn('Sync error:', e); }
   }
 
-  async function syncFromCloud() {
-    if (!state.gasUrl) { showToast('ยังไม่ได้ใส่ URL Google Sheets'); return; }
+  async function syncFromCloud(showMsg = false) {
+    if (!isConfiguredGasUrl(state.gasUrl)) {
+      setOnlineUI(false, 'Local Mode (ใส่ URL ในโค้ด/ตั้งค่า)');
+      if (showMsg) showToast('กรุณาใส่ Web App URL ของ Google Apps Script');
+      return;
+    }
+    if (state.isSyncing) return;
+    state.isSyncing = true;
     try {
-      const res = await fetch(state.gasUrl);
+      const res = await fetch(state.gasUrl + '?t=' + Date.now());
       const json = await res.json();
       if (json.status === 'ok') {
         state.oncalls = json.oncalls || [];
         if (json.settings && json.settings.staff) state.staff = json.settings.staff;
         if (json.settings && json.settings.heads) state.heads = json.settings.heads;
         persistLocal();
-        document.getElementById('dbStatusText').textContent = 'เชื่อมต่อ Google Sheets แล้ว';
+        setOnlineUI(true, 'ซิงค์เรียลไทม์ออนไลน์');
         renderAll();
-        showToast('ซิงค์ข้อมูลสำเร็จ');
+        if (showMsg) showToast('ซิงค์ข้อมูลล่าสุดเรียบร้อย');
       }
-    } catch (e) { showToast('ซิงค์ไม่สำเร็จ ตรวจสอบ URL/สิทธิ์ Web App'); }
+    } catch (e) {
+      setOnlineUI(false, 'ออฟไลน์ชั่วคราว (ใช้ข้อมูลแคช)');
+      if (showMsg) showToast('เชื่อมต่อฐานข้อมูลไม่สำเร็จ');
+    } finally {
+      state.isSyncing = false;
+    }
   }
 
   function switchTab(tab) {
@@ -578,36 +611,26 @@
     });
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     if (tab === 'home') renderHome();
-    if (tab === 'add' && state.filterDept !== 'ALL') {
-      document.getElementById('add-dept').value = state.filterDept;
-    }
+    if (tab === 'add' && state.filterDept !== 'ALL') document.getElementById('add-dept').value = state.filterDept;
     if (tab === 'reports') renderReports();
     if (tab === 'settings') renderSettings();
     if (tab === 'respond') renderRespondView(state.selectedCallId);
   }
 
-  function selectDeptModule(dept) {
-    state.filterDept = dept;
-    renderHome();
-  }
-
+  function selectDeptModule(dept) { state.filterDept = dept; renderHome(); }
   function getBaseUrl() { return window.location.origin + window.location.pathname; }
 
   function renderHome() {
     const modBox = document.getElementById('homeDeptModules');
-    const allCount = state.oncalls.length;
     modBox.innerHTML = [
       `<div class="dept-mod ${state.filterDept==='ALL'?'active':''}" data-dept="ALL" onclick="selectDeptModule('ALL')">
         <div class="mod-title">ทั้งหมด</div>
-        <div class="mod-count">${allCount} รายการ</div>
+        <div class="mod-count">${state.oncalls.length} รายการ</div>
       </div>`
     ].concat(DEPTS.map(d => {
       const cnt = state.oncalls.filter(x => x.dept === d).length;
-      return `
-        <div class="dept-mod ${state.filterDept===d?'active':''}" data-dept="${d}" onclick="selectDeptModule('${d}')">
-          <div class="mod-title">${d}</div>
-          <div class="mod-count">${cnt} รายการ</div>
-        </div>`;
+      return `<div class="dept-mod ${state.filterDept===d?'active':''}" data-dept="${d}" onclick="selectDeptModule('${d}')">
+        <div class="mod-title">${d}</div><div class="mod-count">${cnt} รายการ</div></div>`;
     })).join('');
 
     const scoped = state.oncalls.filter(x => state.filterDept === 'ALL' || x.dept === state.filterDept);
@@ -629,21 +652,17 @@
       return `
         <div class="call-item dept-border-${dCls}" onclick="openCallAction('${item.id}')">
           <div class="call-item-head">
-            <div>
-              <span class="dept-pill pill-${dCls}">${item.dept}</span>
-              <span style="font-weight:700; font-size:15px; margin-left:6px;">${item.role}</span>
-            </div>
+            <div><span class="dept-pill pill-${dCls}">${item.dept}</span> <strong style="font-size:15px;">${item.role}</strong></div>
             <span class="status-badge status-${item.status}">● ${badgeText}</span>
           </div>
           <div class="detail-grid">
             <div><span class="lbl">วันที่</span><span class="val">${formatThaiDate(item.date)}</span></div>
             <div><span class="lbl">เวร</span><span class="val">${item.shift}</span></div>
             <div><span class="lbl">ผู้รับ On Call</span><span class="val">${item.accepterName || 'รอลงชื่อตอบรับ'}</span></div>
-            <div><span class="lbl">ปฏิบัติงานแทน</span><span class="val">${item.replaceFor || '-'}</span></div>
-            <div style="grid-column:1/-1;"><span class="lbl">สาเหตุ / รายละเอียด</span><span class="val">${item.reason || '-'}</span></div>
+            <div><span class="lbl">แทน</span><span class="val">${item.replaceFor || '-'}</span></div>
+            <div style="grid-column:1/-1;"><span class="lbl">สาเหตุ</span><span class="val">${item.reason || '-'}</span></div>
           </div>
-        </div>
-      `;
+        </div>`;
     }).join('');
   }
 
@@ -768,7 +787,7 @@
           <span class="status-badge status-CONFIRMED">ยืนยันเสร็จสมบูรณ์แล้ว</span>
           <h3 style="margin:10px 0 4px;">${item.role} • ${item.dept}</h3>
           ${infoHtml}
-          <button class="btn btn-yellow" onclick="openReceiptModal(state.oncalls.find(x=>x.id==='${item.id}'), 'ACCEPT')">เปิดใบตอบรับ On Call (PNG/QR)</button>
+          <button class="btn btn-yellow" onclick="openReceiptModal(state.oncalls.find(x=>x.id==='${item.id}'), 'ACCEPT')">เปิดใบตอบรับ On Call (แชร์/PNG)</button>
         </div>`;
     }
   }
@@ -808,6 +827,7 @@
     const style = DEPT_STYLES[item.dept] || { bg: '#FFF6CC', fg: '#222' };
     state.activeReceiptUrl = link;
     state.activeReceiptTitle = `${isCall ? 'call' : 'accept'}-${item.id}`;
+    state.activeShareText = `${title} #${item.id}\nแผนก: ${item.dept} (${item.role})\nวันที่: ${formatThaiDate(item.date)} เวร: ${item.shift}\nแทน: ${item.replaceFor}\nสาเหตุ: ${item.reason}\n${isCall ? 'กดรับ On Call ที่ลิงก์นี้' : 'หัวหน้ากดยืนยันที่ลิงก์นี้'}:\n${link}`;
 
     document.getElementById('receiptCapture').innerHTML = `
       <div class="receipt-banner" style="background:${style.bg}; color:${style.fg};">
@@ -816,14 +836,14 @@
         <div style="font-size:12px;">แผนก <strong>${item.dept}</strong> | เลขที่ #${item.id}</div>
       </div>
       <div class="receipt-row"><span>วันที่ปฏิบัติงาน</span><strong>${formatThaiDate(item.date)}</strong></div>
-      <div class="receipt-row"><span>เวร</span><strong>${item.shift}</strong></div>
+      <div class="receipt-row"><span>เวร / เวลา</span><strong>${item.shift} (${SHIFT_TIMES[item.shift] || ''})</strong></div>
       <div class="receipt-row"><span>กลุ่มบุคลากร</span><strong>${item.role}</strong></div>
-      <div class="receipt-row"><span>ปฏิบัติงานแทน</span><strong>${item.replaceFor}</strong></div>
-      <div class="receipt-row"><span>สาเหตุ / รายละเอียด</span><strong>${item.reason}</strong></div>
-      <div class="receipt-row"><span>ผู้รับ On Call</span><strong>${item.accepterName || 'รอผู้รับลงชื่อ'}</strong></div>
-      ${item.accepterSign ? `<div style="text-align:center; padding:6px 0;"><img src="${item.accepterSign}" style="height:46px;"/><div style="font-size:10px; color:var(--muted);">ลายมือชื่อผู้รับ</div></div>` : ''}
+      <div class="receipt-row"><span>แทน</span><strong>${item.replaceFor}</strong></div>
+      <div class="receipt-row"><span>สาเหตุ on call</span><strong>${item.reason}</strong></div>
+      <div class="receipt-row"><span>ผู้ปฏิบัติงาน on call</span><strong>${item.accepterName || 'รอผู้รับลงชื่อ'}</strong></div>
+      ${item.accepterSign ? `<div style="text-align:center; padding:6px 0;"><img src="${item.accepterSign}" style="height:44px;"/><div style="font-size:10px; color:var(--muted);">ลายมือชื่อผู้รับ</div></div>` : ''}
       ${item.headConfirmName ? `<div class="receipt-row"><span>หัวหน้ายืนยัน</span><strong>${item.headConfirmName}</strong></div>` : ''}
-      ${item.headConfirmSign ? `<div style="text-align:center; padding:6px 0;"><img src="${item.headConfirmSign}" style="height:46px;"/><div style="font-size:10px; color:var(--muted);">ลายมือชื่อหัวหน้ายืนยัน</div></div>` : ''}
+      ${item.headConfirmSign ? `<div style="text-align:center; padding:6px 0;"><img src="${item.headConfirmSign}" style="height:44px;"/><div style="font-size:10px; color:var(--muted);">ลายมือชื่อหัวหน้า</div></div>` : ''}
       <div class="receipt-qr">
         <div id="qrTarget"></div>
         <div style="font-size:11px; color:var(--muted); margin-top:6px;">สแกนเพื่อ${isCall ? 'กดรับ On Call' : 'ให้หัวหน้ากดยืนยัน'}</div>
@@ -834,6 +854,36 @@
   }
   function closeModal() { document.getElementById('receiptModal').classList.remove('open'); }
 
+  // แชร์ทั้งรูป PNG และลิงก์พร้อมกันผ่าน Web Share API
+  async function shareImageAndLink() {
+    try {
+      const canvas = await html2canvas(document.getElementById('receiptCapture'), { scale: 2, backgroundColor: '#FFFDF8' });
+      const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+      const file = new File([blob], state.activeReceiptTitle + '.png', { type: 'image/png' });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          title: 'ON calling - ' + state.activeReceiptTitle,
+          text: state.activeShareText,
+          files: [file]
+        });
+        showToast('แชร์รูปและลิงก์เรียบร้อย');
+      } else if (navigator.share) {
+        await navigator.share({ title: 'ON calling', text: state.activeShareText, url: state.activeReceiptUrl });
+        showToast('แชร์ลิงก์แล้ว (อุปกรณ์นี้ไม่รองรับแชร์ไฟล์)');
+      } else {
+        await downloadReceiptPNG();
+        await navigator.clipboard.writeText(state.activeShareText);
+        showToast('ดาวน์โหลดรูปและคัดลอกข้อความ+ลิงก์ให้แล้ว');
+      }
+    } catch (err) {
+      if (err && err.name !== 'AbortError') {
+        await navigator.clipboard.writeText(state.activeShareText);
+        showToast('คัดลอกข้อความและลิงก์ให้แล้ว');
+      }
+    }
+  }
+
   async function downloadReceiptPNG() {
     const canvas = await html2canvas(document.getElementById('receiptCapture'), { scale: 2, backgroundColor: '#FFFDF8' });
     const a = document.createElement('a');
@@ -843,25 +893,20 @@
     showToast('ดาวน์โหลดรูป PNG แล้ว');
   }
 
-  async function copyImageAndLink() {
-    try {
-      const canvas = await html2canvas(document.getElementById('receiptCapture'), { scale: 2, backgroundColor: '#FFFDF8' });
-      const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
-      const item = new ClipboardItem({
-        'image/png': blob,
-        'text/plain': new Blob([state.activeReceiptUrl], { type: 'text/plain' })
-      });
-      await navigator.clipboard.write([item]);
-      showToast('คัดลอกทั้งรูปและลิงก์แล้ว!');
-    } catch (e) {
-      await navigator.clipboard.writeText(state.activeReceiptUrl);
-      showToast('คัดลอกลิงก์ให้แล้ว');
-    }
-  }
-
   async function copyLinkOnly() {
     await navigator.clipboard.writeText(state.activeReceiptUrl);
     showToast('คัดลอกลิงก์เรียบร้อย');
+  }
+
+  function getFilteredReportRows() {
+    const m = document.getElementById('rep-month').value;
+    const d = document.getElementById('rep-dept').value;
+    return state.oncalls.filter(x => {
+      const okDept = d === 'ALL' || x.dept === d;
+      const iso = String(x.date || '').split('T')[0];
+      const okMonth = m === 'ALL' || (iso.split('-')[1] === m);
+      return okDept && okMonth;
+    });
   }
 
   function renderReports() {
@@ -880,35 +925,105 @@
         </div>
         <div style="font-size:13px;"><strong>วันที่:</strong> ${formatThaiDate(x.date)} | <strong>เวร:</strong> ${x.shift}</div>
         <div style="font-size:12.5px; opacity:0.9;"><strong>ผู้รับ:</strong> ${x.accepterName || 'รอตอบรับ'} | <strong>แทน:</strong> ${x.replaceFor}</div>
-        <div style="font-size:12px; opacity:0.72; margin-top:2px;"><strong>รายละเอียด:</strong> ${x.reason}</div>
+        <div style="font-size:12px; opacity:0.72; margin-top:2px;"><strong>สาเหตุ:</strong> ${x.reason}</div>
       </div>
     `).join('') || '<div style="opacity:0.6; font-size:13px;">ยังไม่มีประวัติ</div>';
   }
 
   function exportCSV() {
-    const headers = ['id','date','shift','role','dept','replaceFor','reason','status','accepterName','headConfirmName'];
-    const rows = [headers.join(',')].concat(state.oncalls.map(o => headers.map(h => `"${String(h==='date'?formatThaiDate(o[h]):(o[h]||'')).replace(/"/g,'""')}"`).join(',')));
+    const rowsData = getFilteredReportRows();
+    const headers = ['ชื่อ','วันที่','เวร','เวลาปฏิบัติงาน','แทน','สาเหตุ on call','ลงชื่อผู้ปฏิบัติงาน on call','ลงชื่อหัวหน้า'];
+    const rows = [headers.join(',')].concat(rowsData.map(o => [
+      o.accepterName || '-',
+      formatThaiDate(o.date),
+      o.shift || '-',
+      SHIFT_TIMES[o.shift] || '-',
+      o.replaceFor || '-',
+      o.reason || '-',
+      o.accepterName || '-',
+      o.headConfirmName || '-'
+    ].map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')));
     const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'oncall-report.csv';
+    a.download = 'oncall-table-report.csv';
     a.click();
     showToast('ส่งออกไฟล์ Sheet (CSV) แล้ว');
   }
 
-  function exportPDF() {
+  // ส่งออก PDF A4 แนวตั้ง ฟอนต์ TH Sarabun (Sarabun) แบ่งหน้าอัตโนมัติตามภาพต้นแบบ
+  async function exportPDF() {
+    const data = getFilteredReportRows();
+    if (!data.length) { showToast('ไม่มีข้อมูลสำหรับออกรายงาน'); return; }
+    showToast('กำลังสร้างไฟล์ PDF A4 (TH Sarabun)...');
+
+    const mSel = document.getElementById('rep-month').value;
+    const dSel = document.getElementById('rep-dept').value;
+    const monthLabel = mSel === 'ALL' ? '................' : TH_MONTHS_FULL[parseInt(mSel, 10) - 1];
+    const yearBE = new Date().getFullYear() + 543;
+    const deptLabel = dSel === 'ALL' ? '' : ` (แผนก ${dSel})`;
+
+    const ROWS_PER_PAGE = 14;
+    const pages = [];
+    for (let i = 0; i < data.length; i += ROWS_PER_PAGE) {
+      pages.push(data.slice(i, i + ROWS_PER_PAGE));
+    }
+
+    const stage = document.getElementById('pdfStage');
     const { jsPDF } = window.jspdf;
-    const doc = new jsPDF();
-    doc.setFontSize(14); doc.text('ON calling Report', 14, 16);
-    doc.setFontSize(10);
-    let y = 26;
-    state.oncalls.forEach((x, i) => {
-      if (y > 280) { doc.addPage(); y = 20; }
-      doc.text(`${i+1}. [${x.id}] ${x.date} ${x.shift} | ${x.dept} ${x.role} | ${x.status}`, 14, y);
-      y += 7;
-    });
-    doc.save('oncall-report.pdf');
-    showToast('ส่งออกไฟล์ PDF แล้ว');
+    const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+    for (let p = 0; p < pages.length; p++) {
+      const slice = pages[p];
+      stage.innerHTML = `
+        <div class="a4-page">
+          <div class="a4-title">ตารางบันทึกและลงชื่อปฏิบัติงานกำลังเสริม on call เดือน ${monthLabel} ปี ${yearBE}${deptLabel}</div>
+          <table class="a4-table">
+            <thead>
+              <tr>
+                <th style="width:14%;">ชื่อ</th>
+                <th style="width:11%;">วันที่</th>
+                <th style="width:8%;">เวร</th>
+                <th style="width:12%;">เวลาปฏิบัติงาน</th>
+                <th style="width:12%;">แทน</th>
+                <th style="width:15%;">สาเหตุ on call</th>
+                <th style="width:14%;">ลงชื่อผู้ปฏิบัติงาน on call</th>
+                <th style="width:14%;">ลงชื่อหัวหน้า</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${slice.map(o => `
+                <tr>
+                  <td class="left">${o.accepterName || '-'}</td>
+                  <td>${formatThaiDate(o.date)}</td>
+                  <td>${o.shift || '-'}</td>
+                  <td>${SHIFT_TIMES[o.shift] || '-'}</td>
+                  <td class="left">${o.replaceFor || '-'}</td>
+                  <td class="left">${o.reason || '-'}</td>
+                  <td>
+                    ${o.accepterSign ? `<img class="a4-sig-img" src="${o.accepterSign}" />` : ''}
+                    <div style="font-size:10px;">${o.accepterName || ''}</div>
+                  </td>
+                  <td>
+                    ${o.headConfirmSign ? `<img class="a4-sig-img" src="${o.headConfirmSign}" />` : ''}
+                    <div style="font-size:10px;">${o.headConfirmName || ''}</div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+          <div style="text-align:right; font-size:11px; margin-top:10px; color:#555;">หน้า ${p + 1} / ${pages.length} • KHONSAN HOSPITAL</div>
+        </div>
+      `;
+      const canvas = await html2canvas(stage.querySelector('.a4-page'), { scale: 2, backgroundColor: '#ffffff' });
+      const imgData = canvas.toDataURL('image/jpeg', 0.95);
+      if (p > 0) pdf.addPage();
+      pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+    }
+
+    stage.innerHTML = '';
+    pdf.save(`ON-calling-A4-${yearBE}.pdf`);
+    showToast('ส่งออกไฟล์ PDF A4 สำเร็จแล้ว');
   }
 
   function renderSettings() {
@@ -929,7 +1044,7 @@
   function saveGasUrl() {
     state.gasUrl = document.getElementById('setting-gas-url').value.trim();
     localStorage.setItem('oncall_gas_url', state.gasUrl);
-    syncFromCloud();
+    syncFromCloud(true);
   }
 
   function saveSettings() {
@@ -973,9 +1088,15 @@
     };
   });
 
+  // Init & Real-time Auto Sync
   document.getElementById('add-date').value = new Date().toISOString().split('T')[0];
-  if (state.gasUrl) document.getElementById('dbStatusText').textContent = 'พร้อมซิงค์ Google Sheets';
   renderHome();
+  syncFromCloud(false);
+  setInterval(() => syncFromCloud(false), 15000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncFromCloud(false);
+  });
+
   const params = new URLSearchParams(window.location.search);
   if (params.get('id')) {
     state.selectedCallId = params.get('id');
