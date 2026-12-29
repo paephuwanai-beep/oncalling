@@ -374,7 +374,7 @@
         </div>
       </div>
       <div class="form-group">
-        <label class="form-label">แทนใคร (ค้นหาจากรายชื่อ หรือพิมพ์เองได้)</label>
+        <label class="form-label">แทนใคร (เลือกเสริม/ไม่ระบุ ค้นหาชื่อ หรือพิมพ์เอง)</label>
         <div id="ss-add-replace"></div>
       </div>
       <div class="form-group">
@@ -769,10 +769,18 @@
     return list.map(s => ({ value: s.name, label: `${s.name} (${normalizeRole(s.role)})` }));
   }
 
+  function getReplaceOptionsForRole(roleName) {
+    const fixedOptions = [
+      { value: 'เสริม', label: 'เสริม' },
+      { value: 'ไม่ระบุ', label: 'ไม่ระบุ' }
+    ];
+    return fixedOptions.concat(getStaffOptionsForRole(roleName));
+  }
+
   function refreshReplaceDropdown() {
     if (!ssRegistry['ss-add-replace']) return;
     const roleVal = getSSValue('ss-add-role', 'พยาบาลวิชาชีพ (RN)');
-    ssRegistry['ss-add-replace'].setOptions(getStaffOptionsForRole(roleVal), true);
+    ssRegistry['ss-add-replace'].setOptions(getReplaceOptionsForRole(roleVal), true);
   }
 
   function initStaticDropdowns() {
@@ -801,10 +809,10 @@
       placeholder: 'ค้นหาเวร...'
     });
     createSearchableSelect('ss-add-replace', {
-      options: getStaffOptionsForRole('พยาบาลวิชาชีพ (RN)'),
+      options: getReplaceOptionsForRole('พยาบาลวิชาชีพ (RN)'),
       value: '',
       allowCustom: true,
-      placeholder: 'ค้นหาชื่อ หรือพิมพ์เอง เช่น เวรเสริม'
+      placeholder: 'ค้นหาชื่อ เลือกเสริม/ไม่ระบุ หรือพิมพ์เอง'
     });
     createSearchableSelect('ss-rep-month', {
       options: MONTH_OPTIONS,
@@ -867,12 +875,10 @@
         persistLocal();
         setOnlineUI(true, 'ซิงค์เรียลไทม์ออนไลน์');
 
-        // Re-render only when data changed AND user is not actively typing/signing
         if (forceRender || (changed && !isUserBusy())) {
           renderAll();
           refreshReplaceDropdown();
         } else if (state.activeTab === 'respond' && state.selectedCallId && !document.getElementById('sigPad')) {
-          // If opening from link and waiting for first fetch
           renderRespondView(state.selectedCallId);
         }
 
