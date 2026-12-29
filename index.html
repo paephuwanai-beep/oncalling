@@ -30,6 +30,7 @@
       --dept-IPDชาย: #8B5CF6; --dept-IPDชาย-bg: #EDE7FE; --dept-IPDชาย-fg: #4C1D95;
       --dept-IPDหญิง: #EC4899; --dept-IPDหญิง-bg: #FCE4F1; --dept-IPDหญิง-fg: #831843;
       --dept-OPD: #0EA5E9; --dept-OPD-bg: #DCF2FD; --dept-OPD-fg: #0C4A6E;
+      --dept-NCD: #F97316; --dept-NCD-bg: #FFEDD5; --dept-NCD-fg: #9A3412;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: 'Google Sans', sans-serif; }
@@ -161,6 +162,7 @@
     .dept-card:nth-child(3) { animation-delay: 0.13s; }
     .dept-card:nth-child(4) { animation-delay: 0.18s; }
     .dept-card:nth-child(5) { animation-delay: 0.23s; }
+    .dept-card:nth-child(6) { animation-delay: 0.28s; }
     .dept-card::before {
       content: ''; position: absolute; right: -18px; top: -18px;
       width: 78px; height: 78px; border-radius: 50%;
@@ -182,6 +184,7 @@
     .dept-card[data-dept="IPD ชาย"] .dept-icon-box i { animation: pulseBeat 2.1s ease-in-out infinite; }
     .dept-card[data-dept="IPD หญิง"] .dept-icon-box i { animation: pulseBeat 1.8s ease-in-out infinite; }
     .dept-card[data-dept="OPD"] .dept-icon-box i { animation: swingGentle 2.8s ease-in-out infinite; }
+    .dept-card[data-dept="NCD"] .dept-icon-box i { animation: floatSlow 2.8s ease-in-out infinite; }
 
     .dept-card .mod-title { font-size: 18px; font-weight: 700; line-height: 1.1; }
     .dept-card .mod-count { font-size: 12px; opacity: 0.85; margin-top: 3px; }
@@ -197,12 +200,8 @@
     .dept-card[data-dept="LR"] { background: linear-gradient(145deg, #E6FBF3, #B7F0D9); color: var(--dept-LR-fg); }
     .dept-card[data-dept="IPD ชาย"] { background: linear-gradient(145deg, #F3EEFF, #DDD2FE); color: var(--dept-IPDชาย-fg); }
     .dept-card[data-dept="IPD หญิง"] { background: linear-gradient(145deg, #FEF0F7, #FBCFE8); color: var(--dept-IPDหญิง-fg); }
-    .dept-card[data-dept="OPD"] {
-      background: linear-gradient(145deg, #E8F7FE, #BAE6FD); color: var(--dept-OPD-fg);
-      grid-column: 1 / -1; min-height: 82px; flex-direction: row; align-items: center;
-    }
-    .dept-card[data-dept="OPD"] .dept-icon-box { margin-bottom: 0; margin-right: 12px; }
-    .dept-card[data-dept="OPD"] .mod-left { display: flex; align-items: center; }
+    .dept-card[data-dept="OPD"] { background: linear-gradient(145deg, #E8F7FE, #BAE6FD); color: var(--dept-OPD-fg); }
+    .dept-card[data-dept="NCD"] { background: linear-gradient(145deg, #FFF7ED, #FED7AA); color: var(--dept-NCD-fg); }
 
     .dept-pill { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
     .pill-ER { background: var(--dept-ER-bg); color: #8A6300; }
@@ -210,6 +209,7 @@
     .pill-IPDชาย { background: var(--dept-IPDชาย-bg); color: #5B21B6; }
     .pill-IPDหญิง { background: var(--dept-IPDหญิง-bg); color: #BE185D; }
     .pill-OPD { background: var(--dept-OPD-bg); color: #0369A1; }
+    .pill-NCD { background: var(--dept-NCD-bg); color: #C2410C; }
 
     .work-badge {
       display: inline-flex; align-items: center; gap: 4px;
@@ -249,6 +249,7 @@
     .call-item.dept-border-IPDชาย { border-left-color: var(--dept-IPDชาย); }
     .call-item.dept-border-IPDหญิง { border-left-color: var(--dept-IPDหญิง); }
     .call-item.dept-border-OPD { border-left-color: var(--dept-OPD); }
+    .call-item.dept-border-NCD { border-left-color: var(--dept-NCD); }
 
     .call-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
     .status-badge { padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 600; }
@@ -263,12 +264,8 @@
     .detail-grid .lbl { font-size: 10.5px; color: var(--muted); display: block; }
     .detail-grid .val { font-weight: 600; color: var(--charcoal); }
 
-    .card-actions {
+    .card-actions, .card-actions-4 {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(34,35,37,0.06);
-    }
-    .card-actions-4 {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
       margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(34,35,37,0.06);
     }
     .btn-sm {
@@ -330,13 +327,8 @@
     .btn-danger { background: #FEE2E2; color: #B91C1C; }
 
     /* Animated Usage Guide Styles */
-    .guide-progress-bar {
-      display: flex; gap: 6px; margin-bottom: 14px;
-    }
-    .guide-seg {
-      flex: 1; height: 6px; border-radius: 999px; background: #E5E7EB;
-      overflow: hidden; cursor: pointer; transition: 0.25s;
-    }
+    .guide-progress-bar { display: flex; gap: 6px; margin-bottom: 14px; }
+    .guide-seg { flex: 1; height: 6px; border-radius: 999px; background: #E5E7EB; overflow: hidden; cursor: pointer; transition: 0.25s; }
     .guide-seg.done { background: #10B981; }
     .guide-seg.active { background: #F5B700; transform: scaleY(1.25); }
     .guide-stage-card {
@@ -721,9 +713,9 @@
    * ใส่ Web App URL จาก Google Apps Script ตรงนี้ได้เลยครับ
    * ========================================================
    */
-  const HARDCODED_GAS_URL = 'https://script.google.com/macros/s/AKfycbx71tlr-2x1JlpNTL0gHK-XOjS5z1_JQEmyLd9RBm6vevRbtAHcuxBbCtOe15DyYNRP/exec';
+  const HARDCODED_GAS_URL = 'https://script.google.com/macros/s/AKfycbyFSY9ICkofCnLlBZ14Avps6n0Y5Dqj8K0bmUZ8FvGkeHqqDr0FmbL0pFcPmNqmcgXW/exec';
 
-  const DEPTS = ['ER', 'LR', 'IPD ชาย', 'IPD หญิง', 'OPD'];
+  const DEPTS = ['ER', 'LR', 'IPD ชาย', 'IPD หญิง', 'OPD', 'NCD'];
   const ROLES = ['พยาบาลวิชาชีพ (RN)', 'ผู้ช่วยเหลือคนไข้ (NA)', 'พนักงานเปล'];
   const TH_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
   const TH_MONTHS_FULL = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
@@ -749,7 +741,8 @@
     'LR': { cls: 'LR', bg: '#D9F7EC', fg: '#065F46', icon: 'fa-baby', desc: 'ห้องคลอด' },
     'IPD ชาย': { cls: 'IPDชาย', bg: '#EDE7FE', fg: '#4C1D95', icon: 'fa-bed-pulse', desc: 'ผู้ป่วยในชาย' },
     'IPD หญิง': { cls: 'IPDหญิง', bg: '#FCE4F1', fg: '#831843', icon: 'fa-heart-pulse', desc: 'ผู้ป่วยในหญิง' },
-    'OPD': { cls: 'OPD', bg: '#DCF2FD', fg: '#0C4A6E', icon: 'fa-stethoscope', desc: 'ผู้ป่วยนอก' }
+    'OPD': { cls: 'OPD', bg: '#DCF2FD', fg: '#0C4A6E', icon: 'fa-stethoscope', desc: 'ผู้ป่วยนอก' },
+    'NCD': { cls: 'NCD', bg: '#FFEDD5', fg: '#9A3412', icon: 'fa-notes-medical', desc: 'คลินิกโรคเรื้อรัง (NCD)' }
   };
 
   const GUIDE_STEPS = [
@@ -1010,7 +1003,8 @@
       'LR': 'พว.พรพิมล',
       'IPD ชาย': 'พว.ภูวนัย จุลนัน',
       'IPD หญิง': 'พว.ปราณี',
-      'OPD': 'พว.จินดารัตน์'
+      'OPD': 'พว.จินดารัตน์',
+      'NCD': ''
     })),
     activeTab: 'home',
     activeDept: null,
@@ -1129,7 +1123,7 @@
     `).join('');
 
     document.getElementById('guideStageCard').innerHTML = `
-      <div class="guide-stage-card" key="${idx}">
+      <div class="guide-stage-card">
         <span class="guide-step-badge">ขั้นตอนที่ ${idx + 1} / ${GUIDE_STEPS.length}</span>
         <div class="guide-hero-icon" style="background:${step.bg}; color:${step.fg};">
           <i class="fa-solid ${step.icon}"></i>
@@ -1152,36 +1146,18 @@
     `).join('');
   }
 
-  function setGuideStep(i) {
-    playSound('click');
-    state.guideIndex = i;
-    renderGuide();
-  }
-  function guideNext() {
-    playSound('click');
-    state.guideIndex = (state.guideIndex + 1) % GUIDE_STEPS.length;
-    renderGuide();
-  }
-  function guidePrev() {
-    playSound('click');
-    state.guideIndex = (state.guideIndex - 1 + GUIDE_STEPS.length) % GUIDE_STEPS.length;
-    renderGuide();
-  }
+  function setGuideStep(i) { playSound('click'); state.guideIndex = i; renderGuide(); }
+  function guideNext() { playSound('click'); state.guideIndex = (state.guideIndex + 1) % GUIDE_STEPS.length; renderGuide(); }
+  function guidePrev() { playSound('click'); state.guideIndex = (state.guideIndex - 1 + GUIDE_STEPS.length) % GUIDE_STEPS.length; renderGuide(); }
   function stopGuideAuto() {
-    if (state.guideTimer) {
-      clearInterval(state.guideTimer);
-      state.guideTimer = null;
-    }
+    if (state.guideTimer) { clearInterval(state.guideTimer); state.guideTimer = null; }
     const btn = document.getElementById('guideAutoBtn');
     if (btn) btn.innerHTML = '<i class="fa-solid fa-play"></i> เล่นอัตโนมัติ';
   }
   function toggleGuideAuto() {
     playSound('click');
     const btn = document.getElementById('guideAutoBtn');
-    if (state.guideTimer) {
-      stopGuideAuto();
-      return;
-    }
+    if (state.guideTimer) { stopGuideAuto(); return; }
     btn.innerHTML = '<i class="fa-solid fa-pause"></i> หยุดเล่น';
     state.guideTimer = setInterval(() => {
       state.guideIndex = (state.guideIndex + 1) % GUIDE_STEPS.length;
@@ -1445,19 +1421,6 @@
         const items = state.oncalls.filter(x => x.dept === d);
         const wait = items.filter(x => x.status === 'WAITING').length;
         const st = DEPT_STYLES[d] || DEPT_STYLES['ER'];
-        if (d === 'OPD') {
-          return `
-            <div class="dept-card" data-dept="${d}" onclick="enterDept('${d}')">
-              <div class="mod-left">
-                <div class="dept-icon-box"><i class="fa-solid ${st.icon}"></i></div>
-                <div>
-                  <div class="mod-title">${d}</div>
-                  <div class="mod-count">${items.length} รายการ</div>
-                </div>
-              </div>
-              <div class="mod-cta">${wait > 0 ? `รอตอบรับ ${wait}` : 'เปิดดู'} <i class="fa-solid fa-arrow-right"></i></div>
-            </div>`;
-        }
         return `
           <div class="dept-card" data-dept="${d}" onclick="enterDept('${d}')">
             <div>
