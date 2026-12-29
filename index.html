@@ -503,7 +503,7 @@
    * 1. ใส่ Web App URL จาก Google Apps Script ตรงนี้ได้เลยครับ
    * ========================================================
    */
-  const HARDCODED_GAS_URL = 'https://script.google.com/macros/s/AKfycbyYXaIkbmnJYthTK8KT-bz4efNY1IWyWq3mh86aZyUiPmw3NvpUdnGxjTxoEmHQ70o_/exec';
+  const HARDCODED_GAS_URL = 'https://script.google.com/macros/s/AKfycbx71tlr-2x1JlpNTL0gHK-XOjS5z1_JQEmyLd9RBm6vevRbtAHcuxBbCtOe15DyYNRP/exec';
 
   const DEPTS = ['ER', 'LR', 'IPD ชาย', 'IPD หญิง', 'OPD'];
   const TH_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
@@ -1125,7 +1125,22 @@
     const normRole = normalizeRole(item.role);
     state.activeReceiptUrl = link;
     state.activeReceiptTitle = `${isCall ? 'call' : 'accept'}-${item.id}`;
-    state.activeShareText = `${title} #${item.id}\nแผนกสังกัด: ${item.dept} (${normRole})\nสถานที่ปฏิบัติงาน: ${workDept}\nวันที่: ${formatThaiDate(item.date)} เวร: ${item.shift} (${SHIFT_TIMES[item.shift] || ''})\nแทน: ${item.replaceFor}\nสาเหตุ: ${item.reason}\n${isCall ? 'กดรับ On Call ที่ลิงก์นี้' : 'หัวหน้ากดยืนยันที่ลิงก์นี้'}:\n${link}`;
+    state.activeShareText = let statusLine = 'รอตอบรับ';
+    if (item.status === 'ACCEPTED') {
+      statusLine = `คุณ${item.accepterName || '-'} ตอบรับแล้ว`;
+    } else if (item.status === 'CONFIRMED') {
+      statusLine = `คุณ${item.accepterName || '-'} ตอบรับแล้ว (หัวหน้ายืนยันเรียบร้อย)`;
+    }
+
+    state.activeShareText =
+      `${title} #${item.id}\n` +
+      `สถานะ: ${statusLine}\n` +
+      `แผนกสังกัด: ${item.dept} (${normRole})\n` +
+      `สถานที่ปฏิบัติงาน: ${workDept}\n` +
+      `วันที่: ${formatThaiDate(item.date)} เวร: ${item.shift} (${SHIFT_TIMES[item.shift] || ''})\n` +
+      `แทน: ${item.replaceFor}\n` +
+      `สาเหตุ: ${item.reason}\n` +
+      `${isCall ? 'กดรับ On Call ที่ลิงก์นี้' : 'หัวหน้ากดยืนยันที่ลิงก์นี้'}:\n${link}`;
 
     document.getElementById('receiptCapture').innerHTML = `
       <div class="receipt-banner" style="background:${style.bg}; color:${style.fg};">
