@@ -16,7 +16,7 @@
   <style>
     :root {
       --bg-cream: #F7F5EE;
-      --surface: rgba(255, 253, 248, 0.88);
+      --surface: rgba(255, 253, 248, 0.9);
       --surface-solid: #FFFDF8;
       --charcoal: #222325;
       --muted: #70727A;
@@ -24,12 +24,12 @@
       --radius-xl: 26px;
       --shadow-glass: 0 12px 30px rgba(34, 35, 37, 0.06);
 
-      /* Department Themes */
-      --dept-ER: #F5B700; --dept-ER-bg: #FFF6CC;
-      --dept-LR: #10B981; --dept-LR-bg: #D9F7EC;
-      --dept-IPDชาย: #8B5CF6; --dept-IPDชาย-bg: #EDE7FE;
-      --dept-IPDหญิง: #EC4899; --dept-IPDหญิง-bg: #FCE4F1;
-      --dept-OPD: #0EA5E9; --dept-OPD-bg: #DCF2FD;
+      /* Department Module Themes */
+      --dept-ER: #F5B700; --dept-ER-bg: #FFF6CC; --dept-ER-fg: #6B4D00;
+      --dept-LR: #10B981; --dept-LR-bg: #D9F7EC; --dept-LR-fg: #065F46;
+      --dept-IPDชาย: #8B5CF6; --dept-IPDชาย-bg: #EDE7FE; --dept-IPDชาย-fg: #4C1D95;
+      --dept-IPDหญิง: #EC4899; --dept-IPDหญิง-bg: #FCE4F1; --dept-IPDหญิง-fg: #831843;
+      --dept-OPD: #0EA5E9; --dept-OPD-bg: #DCF2FD; --dept-OPD-fg: #0C4A6E;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: 'Google Sans', sans-serif; }
@@ -48,7 +48,7 @@
 
     .app-shell { width: 100%; max-width: 480px; min-height: 100vh; position: relative; padding: 18px 16px 104px; }
 
-    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge {
       width: 42px; height: 42px; border-radius: 14px;
@@ -62,10 +62,10 @@
     .live-dot.off { background: #F59E0B; box-shadow: 0 0 0 3px rgba(245,158,11,0.2); }
 
     .icon-btn {
-      width: 38px; height: 38px; border-radius: 50%;
+      width: 36px; height: 36px; border-radius: 50%;
       border: 1px solid var(--border); background: var(--surface);
       backdrop-filter: blur(14px); display: grid; place-items: center;
-      color: var(--charcoal); cursor: pointer;
+      color: var(--charcoal); cursor: pointer; font-size: 14px;
     }
 
     .glass-card {
@@ -74,22 +74,30 @@
       padding: 16px; box-shadow: var(--shadow-glass); margin-bottom: 14px;
     }
 
-    /* Department Modules Grid */
-    .dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 14px; }
-    .dept-mod {
-      border-radius: 20px; padding: 12px 10px; border: 2px solid transparent;
-      cursor: pointer; transition: 0.2s; display: flex; flex-direction: column;
-      justify-content: space-between; min-height: 76px; box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+    /* Active Module Banner */
+    .module-banner {
+      border-radius: 22px; padding: 14px 16px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
     }
-    .dept-mod.active { border-color: var(--charcoal); transform: translateY(-2px); }
-    .dept-mod .mod-title { font-size: 14px; font-weight: 700; }
-    .dept-mod .mod-count { font-size: 11px; opacity: 0.8; margin-top: 2px; }
-    .dept-mod[data-dept="ALL"] { background: var(--charcoal); color: #fff; }
-    .dept-mod[data-dept="ER"] { background: var(--dept-ER-bg); color: #6B4D00; }
-    .dept-mod[data-dept="LR"] { background: var(--dept-LR-bg); color: #065F46; }
-    .dept-mod[data-dept="IPD ชาย"] { background: var(--dept-IPDชาย-bg); color: #4C1D95; }
-    .dept-mod[data-dept="IPD หญิง"] { background: var(--dept-IPDหญิง-bg); color: #831843; }
-    .dept-mod[data-dept="OPD"] { background: var(--dept-OPD-bg); color: #0C4A6E; }
+    .module-banner .m-sub { font-size: 11px; opacity: 0.8; font-weight: 500; }
+    .module-banner .m-title { font-size: 18px; font-weight: 700; }
+
+    /* Department Modules Grid */
+    .dept-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .dept-mod {
+      border-radius: 22px; padding: 15px 14px; border: 2px solid transparent;
+      cursor: pointer; transition: 0.2s; display: flex; flex-direction: column;
+      justify-content: space-between; min-height: 88px; box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+    }
+    .dept-mod:active { transform: scale(0.98); }
+    .dept-mod .mod-title { font-size: 16px; font-weight: 700; }
+    .dept-mod .mod-count { font-size: 12px; opacity: 0.85; margin-top: 4px; }
+    .dept-mod[data-dept="ER"] { background: var(--dept-ER-bg); color: var(--dept-ER-fg); }
+    .dept-mod[data-dept="LR"] { background: var(--dept-LR-bg); color: var(--dept-LR-fg); }
+    .dept-mod[data-dept="IPD ชาย"] { background: var(--dept-IPDชาย-bg); color: var(--dept-IPDชาย-fg); }
+    .dept-mod[data-dept="IPD หญิง"] { background: var(--dept-IPDหญิง-bg); color: var(--dept-IPDหญิง-fg); }
+    .dept-mod[data-dept="OPD"] { background: var(--dept-OPD-bg); color: var(--dept-OPD-fg); grid-column: 1 / -1; min-height: 70px; flex-direction: row; align-items: center; }
 
     .dept-pill { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
     .pill-ER { background: var(--dept-ER-bg); color: #8A6300; }
@@ -97,6 +105,12 @@
     .pill-IPDชาย { background: var(--dept-IPDชาย-bg); color: #5B21B6; }
     .pill-IPDหญิง { background: var(--dept-IPDหญิง-bg); color: #BE185D; }
     .pill-OPD { background: var(--dept-OPD-bg); color: #0369A1; }
+
+    .work-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 8px; font-size: 10.5px; font-weight: 600;
+      background: #F3F4F6; color: #374151;
+    }
 
     .stat-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
     .stat-pill { padding: 9px 10px; border-radius: 14px; font-size: 11px; font-weight: 500; display: flex; flex-direction: column; }
@@ -117,7 +131,7 @@
     .call-item {
       background: var(--surface-solid); border: 1px solid var(--border);
       border-left: 5px solid var(--charcoal); border-radius: 20px;
-      padding: 14px 15px; margin-bottom: 12px; cursor: pointer;
+      padding: 14px 15px; margin-bottom: 12px;
       box-shadow: 0 6px 18px rgba(0,0,0,0.03);
     }
     .call-item.dept-border-ER { border-left-color: var(--dept-ER); }
@@ -138,6 +152,16 @@
     }
     .detail-grid .lbl { font-size: 10.5px; color: var(--muted); display: block; }
     .detail-grid .val { font-weight: 600; color: var(--charcoal); }
+
+    .card-actions {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(34,35,37,0.06);
+    }
+    .btn-sm {
+      padding: 8px 10px; border-radius: 12px; border: none;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
 
     .form-group { margin-bottom: 12px; }
     .form-label { font-size: 12px; font-weight: 600; margin-bottom: 5px; display: block; }
@@ -197,7 +221,7 @@
     }
 
     .history-dark-panel { background: #232426; color: #fff; border-radius: 26px; padding: 18px; margin-top: 10px; }
-    .hist-card { background: rgba(255,255,255,0.06); border-radius: 16px; padding: 12px; margin-bottom: 10px; cursor: pointer; }
+    .hist-card { background: rgba(255,255,255,0.06); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
     .hist-card:last-child { margin-bottom: 0; }
 
     .modal-backdrop {
@@ -221,30 +245,27 @@
 
     /* Off-screen A4 TH Sarabun PDF Render Staging */
     #pdfStage {
-      position: fixed; left: -9999px; top: 0;
-      width: 794px;
-      background: #fff;
-      font-family: 'Sarabun', sans-serif !important;
-      color: #000;
+      position: fixed; left: -9999px; top: 0; width: 794px;
+      background: #fff; font-family: 'Sarabun', sans-serif !important; color: #000;
     }
     .a4-page {
-      width: 794px;
-      min-height: 1122px;
-      padding: 36px 32px;
-      background: #fff;
-      font-family: 'Sarabun', sans-serif !important;
-      box-sizing: border-box;
+      width: 794px; min-height: 1122px; padding: 32px 28px;
+      background: #fff; font-family: 'Sarabun', sans-serif !important; box-sizing: border-box;
     }
     .a4-page * { font-family: 'Sarabun', sans-serif !important; }
-    .a4-title { font-size: 18px; font-weight: 700; margin: 0 0 10px; color: #000; }
-    .a4-table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+    .a4-title { font-size: 17px; font-weight: 700; margin: 0 0 8px; color: #000; }
+    .a4-table { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
     .a4-table th, .a4-table td {
-      border: 1px solid #222; padding: 6px 5px;
+      border: 1px solid #222; padding: 5px 4px;
       text-align: center; vertical-align: middle; word-wrap: break-word;
     }
-    .a4-table th { background: #F3F4F6; font-weight: 700; font-size: 13px; }
+    .a4-table th { background: #F3F4F6; font-weight: 700; font-size: 12px; }
     .a4-table td.left { text-align: left; }
-    .a4-sig-img { max-height: 30px; max-width: 82px; display: block; margin: 0 auto 2px; }
+    .a4-group-row td {
+      background: #EFECE3; font-weight: 700; text-align: left !important;
+      padding: 6px 8px; font-size: 12.5px;
+    }
+    .a4-sig-img { max-height: 28px; max-width: 76px; display: block; margin: 0 auto 2px; }
   </style>
 </head>
 <body>
@@ -262,37 +283,44 @@
         <p><span class="live-dot off" id="liveDot"></span> <span id="dbStatusText">กำลังเชื่อมต่อฐานข้อมูล...</span></p>
       </div>
     </div>
-    <div style="display:flex; gap:8px;">
+    <div style="display:flex; gap:6px;">
+      <button class="icon-btn" id="soundToggleBtn" onclick="toggleSound()" title="เปิด/ปิดเสียง"><i class="fa-solid fa-volume-high"></i></button>
       <button class="icon-btn" onclick="syncFromCloud(true)" title="ซิงค์ทันที"><i class="fa-solid fa-rotate"></i></button>
       <button class="icon-btn" onclick="switchTab('settings')" title="ตั้งค่า"><i class="fa-solid fa-sliders"></i></button>
     </div>
   </header>
 
-  <!-- VIEW 1: HOME -->
+  <!-- VIEW 1: HOME (แยกหน้าเลือก Module ชัดเจน -> เข้า Module แผนกนั้นๆ) -->
   <section id="view-home">
-    <div style="font-size:13px; font-weight:600; color:var(--muted); margin-bottom:8px;">เลือก Module แผนก</div>
-    <div class="dept-grid" id="homeDeptModules"></div>
-
-    <div class="glass-card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div style="font-size:16px; font-weight:700;" id="homeSectionTitle">ภาพรวมทุกแผนก</div>
-        <button class="chip" onclick="switchTab('reports')"><i class="fa-solid fa-file-export"></i> ออกรายงาน</button>
-      </div>
-      <div class="stat-bars">
-        <div class="stat-pill pill-dark">รอตอบรับ <span id="stat-wait">0</span></div>
-        <div class="stat-pill pill-yellow">รอหัวหน้ายืนยัน <span id="stat-accept">0</span></div>
-        <div class="stat-pill pill-light">เสร็จสิ้น <span id="stat-done">0</span></div>
-      </div>
+    <div id="modulePickerView">
+      <div style="font-size:14px; font-weight:700; margin-bottom:10px;">เลือกโมดูลแผนก (เจ้าของสังกัด)</div>
+      <div class="dept-grid" id="homeDeptModules"></div>
     </div>
 
-    <div class="chip-row" style="margin-bottom:12px;" id="homeRoleChips">
-      <button class="chip active" data-role="ALL">ทุกกลุ่ม</button>
-      <button class="chip" data-role="พยาบาล">พยาบาล</button>
-      <button class="chip" data-role="Nurse aid">Nurse aid</button>
-      <button class="chip" data-role="พนักงานเปล">พนักงานเปล</button>
-    </div>
+    <div id="moduleDetailView" class="hidden">
+      <div id="activeModuleBanner" class="module-banner"></div>
 
-    <div id="homeList"></div>
+      <div class="glass-card" style="padding:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-size:15px; font-weight:700;">สรุปสถานะในโมดูล</div>
+          <button class="chip" onclick="switchTab('reports')"><i class="fa-solid fa-file-export"></i> ออกรายงาน</button>
+        </div>
+        <div class="stat-bars">
+          <div class="stat-pill pill-dark">รอตอบรับ <span id="stat-wait">0</span></div>
+          <div class="stat-pill pill-yellow">รอหัวหน้ายืนยัน <span id="stat-accept">0</span></div>
+          <div class="stat-pill pill-light">เสร็จสิ้น <span id="stat-done">0</span></div>
+        </div>
+      </div>
+
+      <div class="chip-row" style="margin-bottom:12px;" id="homeRoleChips">
+        <button class="chip active" data-role="ALL">ทุกกลุ่ม</button>
+        <button class="chip" data-role="พยาบาล">พยาบาล</button>
+        <button class="chip" data-role="Nurse aid">Nurse aid</button>
+        <button class="chip" data-role="พนักงานเปล">พนักงานเปล</button>
+      </div>
+
+      <div id="homeList"></div>
+    </div>
   </section>
 
   <!-- VIEW 2: ADD ON CALL -->
@@ -300,21 +328,31 @@
     <div class="glass-card">
       <h2 style="margin:0 0 12px; font-size:18px;">เพิ่มเวร On Call</h2>
       <div class="form-group">
-        <label class="form-label">กลุ่มบุคลากร</label>
-        <select id="add-role">
-          <option value="พยาบาล">พยาบาล</option>
-          <option value="Nurse aid">Nurse aid</option>
-          <option value="พนักงานเปล">พนักงานเปล</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">เลือกแผนก</label>
+        <label class="form-label">บันทึกเข้าโมดูลแผนก (เจ้าของสังกัด)</label>
         <select id="add-dept">
           <option value="ER">ER</option>
           <option value="LR">LR</option>
           <option value="IPD ชาย">IPD ชาย</option>
           <option value="IPD หญิง">IPD หญิง</option>
           <option value="OPD">OPD</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">สถานที่ปฏิบัติงานจริง (ไปขึ้นเวรที่แผนกไหน)</label>
+        <select id="add-work-dept">
+          <option value="ER">ER</option>
+          <option value="LR">LR</option>
+          <option value="IPD ชาย">IPD ชาย</option>
+          <option value="IPD หญิง">IPD หญิง</option>
+          <option value="OPD">OPD</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">กลุ่มบุคลากร</label>
+        <select id="add-role">
+          <option value="พยาบาล">พยาบาล</option>
+          <option value="Nurse aid">Nurse aid</option>
+          <option value="พนักงานเปล">พนักงานเปล</option>
         </select>
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
@@ -377,7 +415,7 @@
           </select>
         </div>
         <div>
-          <label class="form-label" style="font-size:11px;">แผนก</label>
+          <label class="form-label" style="font-size:11px;">โมดูลแผนก</label>
           <select id="rep-dept">
             <option value="ALL">ทุกแผนก</option>
             <option value="ER">ER</option><option value="LR">LR</option>
@@ -460,10 +498,9 @@
   /**
    * ========================================================
    * 1. ใส่ Web App URL จาก Google Apps Script ตรงนี้ได้เลยครับ
-   *    ทุกคนที่เปิดเว็บจะเชื่อมฐานข้อมูลและซิงค์เรียลไทม์อัตโนมัติ
    * ========================================================
    */
-  const HARDCODED_GAS_URL = 'https://script.google.com/macros/s/AKfycbx-cZ6mYjt43YXJtYiW3YHQ1Vtd_zGw8WJ2ikLyuhGC84FQOTebf6PbPBwnQfXF7Cht/exec';
+  const HARDCODED_GAS_URL = 'https://script.google.com/macros/s/AKfycbyYXaIkbmnJYthTK8KT-bz4efNY1IWyWq3mh86aZyUiPmw3NvpUdnGxjTxoEmHQ70o_/exec';
 
   const DEPTS = ['ER', 'LR', 'IPD ชาย', 'IPD หญิง', 'OPD'];
   const TH_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
@@ -496,6 +533,56 @@
     return `${String(d).padStart(2, '0')} ${TH_MONTHS[m] || ''} ${y}`;
   }
 
+  /* ================= SOUND ENGINE (Web Audio API) ================= */
+  let soundEnabled = localStorage.getItem('oncall_sound') !== 'off';
+  let audioCtx = null;
+  function getAudioCtx() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  function playTone(freq, duration = 0.12, type = 'sine', vol = 0.12, delay = 0) {
+    if (!soundEnabled) return;
+    try {
+      const ctx = getAudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + delay + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + duration + 0.02);
+    } catch (e) {}
+  }
+  function playSound(action) {
+    if (!soundEnabled) return;
+    if (action === 'click') playTone(620, 0.06, 'sine', 0.06);
+    if (action === 'save') { playTone(523, 0.1, 'triangle', 0.12, 0); playTone(784, 0.18, 'triangle', 0.12, 0.09); }
+    if (action === 'success') {
+      playTone(523, 0.1, 'sine', 0.11, 0);
+      playTone(659, 0.1, 'sine', 0.11, 0.08);
+      playTone(1046, 0.25, 'sine', 0.12, 0.16);
+    }
+    if (action === 'share') { playTone(440, 0.08, 'sine', 0.09, 0); playTone(880, 0.14, 'sine', 0.09, 0.07); }
+    if (action === 'error') { playTone(260, 0.14, 'sawtooth', 0.06, 0); playTone(210, 0.18, 'sawtooth', 0.06, 0.11); }
+    if (action === 'delete') { playTone(380, 0.1, 'triangle', 0.08, 0); playTone(240, 0.14, 'triangle', 0.08, 0.08); }
+  }
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    localStorage.setItem('oncall_sound', soundEnabled ? 'on' : 'off');
+    updateSoundIcon();
+    if (soundEnabled) playSound('click');
+    showToast(soundEnabled ? 'เปิดเสียงเอฟเฟกต์แล้ว' : 'ปิดเสียงเอฟเฟกต์แล้ว');
+  }
+  function updateSoundIcon() {
+    const btn = document.getElementById('soundToggleBtn');
+    if (btn) btn.innerHTML = soundEnabled ? '<i class="fa-solid fa-volume-high"></i>' : '<i class="fa-solid fa-volume-xmark"></i>';
+  }
+
   function isConfiguredGasUrl(url) {
     return url && url.startsWith('https://script.google.com/') && !url.includes('YOUR_SCRIPT_ID');
   }
@@ -521,8 +608,8 @@
       'IPD หญิง': 'พว.ปราณี',
       'OPD': 'พว.จินดารัตน์'
     })),
+    activeModuleDept: null, // null = หน้ารวมเลือกโมดูล, 'ER'|'LR'|... = อยู่ในโมดูลแผนกนั้น
     filterRole: 'ALL',
-    filterDept: 'ALL',
     activeReceiptUrl: '',
     activeReceiptTitle: 'oncall-receipt',
     activeShareText: '',
@@ -563,7 +650,7 @@
   async function syncFromCloud(showMsg = false) {
     if (!isConfiguredGasUrl(state.gasUrl)) {
       setOnlineUI(false, 'Local Mode (ใส่ URL ในโค้ด/ตั้งค่า)');
-      if (showMsg) showToast('กรุณาใส่ Web App URL ของ Google Apps Script');
+      if (showMsg) { playSound('error'); showToast('กรุณาใส่ Web App URL ของ Google Apps Script'); }
       return;
     }
     if (state.isSyncing) return;
@@ -572,52 +659,105 @@
       const res = await fetch(state.gasUrl + '?t=' + Date.now());
       const json = await res.json();
       if (json.status === 'ok') {
-        state.oncalls = json.oncalls || [];
+        state.oncalls = (json.oncalls || []).map(x => ({ ...x, workDept: x.workDept || x.dept }));
         if (json.settings && json.settings.staff) state.staff = json.settings.staff;
         if (json.settings && json.settings.heads) state.heads = json.settings.heads;
         persistLocal();
         setOnlineUI(true, 'ซิงค์เรียลไทม์ออนไลน์');
         renderAll();
-        if (showMsg) showToast('ซิงค์ข้อมูลล่าสุดเรียบร้อย');
+        if (showMsg) { playSound('click'); showToast('ซิงค์ข้อมูลล่าสุดเรียบร้อย'); }
       }
     } catch (e) {
       setOnlineUI(false, 'ออฟไลน์ชั่วคราว (ใช้ข้อมูลแคช)');
-      if (showMsg) showToast('เชื่อมต่อฐานข้อมูลไม่สำเร็จ');
+      if (showMsg) { playSound('error'); showToast('เชื่อมต่อฐานข้อมูลไม่สำเร็จ'); }
     } finally {
       state.isSyncing = false;
     }
   }
 
   function switchTab(tab) {
+    playSound('click');
     ['home', 'add', 'respond', 'reports', 'settings'].forEach(v => {
       document.getElementById('view-' + v).classList.toggle('hidden', v !== tab);
     });
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     if (tab === 'home') renderHome();
-    if (tab === 'add' && state.filterDept !== 'ALL') document.getElementById('add-dept').value = state.filterDept;
-    if (tab === 'reports') renderReports();
+    if (tab === 'add' && state.activeModuleDept) {
+      document.getElementById('add-dept').value = state.activeModuleDept;
+      document.getElementById('add-work-dept').value = state.activeModuleDept;
+    }
+    if (tab === 'reports') {
+      if (state.activeModuleDept) document.getElementById('rep-dept').value = state.activeModuleDept;
+      renderReports();
+    }
     if (tab === 'settings') renderSettings();
     if (tab === 'respond') renderRespondView(state.selectedCallId);
   }
 
-  function selectDeptModule(dept) { state.filterDept = dept; renderHome(); }
+  function enterModule(dept) {
+    playSound('click');
+    state.activeModuleDept = dept;
+    renderHome();
+  }
+
+  function exitModule() {
+    playSound('click');
+    state.activeModuleDept = null;
+    renderHome();
+  }
+
   function getBaseUrl() { return window.location.origin + window.location.pathname; }
 
-  function renderHome() {
-    const modBox = document.getElementById('homeDeptModules');
-    modBox.innerHTML = [
-      `<div class="dept-mod ${state.filterDept==='ALL'?'active':''}" data-dept="ALL" onclick="selectDeptModule('ALL')">
-        <div class="mod-title">ทั้งหมด</div>
-        <div class="mod-count">${state.oncalls.length} รายการ</div>
-      </div>`
-    ].concat(DEPTS.map(d => {
-      const cnt = state.oncalls.filter(x => x.dept === d).length;
-      return `<div class="dept-mod ${state.filterDept===d?'active':''}" data-dept="${d}" onclick="selectDeptModule('${d}')">
-        <div class="mod-title">${d}</div><div class="mod-count">${cnt} รายการ</div></div>`;
-    })).join('');
+  function openReceiptById(id, type) {
+    const item = state.oncalls.find(x => String(x.id).trim() === String(id).trim());
+    if (!item) return;
+    playSound('share');
+    openReceiptModal(item, type);
+  }
 
-    const scoped = state.oncalls.filter(x => state.filterDept === 'ALL' || x.dept === state.filterDept);
-    document.getElementById('homeSectionTitle').textContent = state.filterDept === 'ALL' ? 'ภาพรวมทุกแผนก' : `Module แผนก ${state.filterDept}`;
+  function renderHome() {
+    const picker = document.getElementById('modulePickerView');
+    const detail = document.getElementById('moduleDetailView');
+
+    if (!state.activeModuleDept) {
+      picker.classList.remove('hidden');
+      detail.classList.add('hidden');
+      const modBox = document.getElementById('homeDeptModules');
+      modBox.innerHTML = DEPTS.map(d => {
+        const items = state.oncalls.filter(x => x.dept === d);
+        const wait = items.filter(x => x.status === 'WAITING').length;
+        return `
+          <div class="dept-mod" data-dept="${d}" onclick="enterModule('${d}')">
+            <div>
+              <div class="mod-title">โมดูล ${d}</div>
+              <div class="mod-count">ทั้งหมด ${items.length} รายการ</div>
+            </div>
+            <div style="font-size:11px; font-weight:700; margin-top:6px;">
+              ${wait > 0 ? `รอตอบรับ ${wait}` : 'เปิดเข้าโมดูล →'}
+            </div>
+          </div>`;
+      }).join('');
+      return;
+    }
+
+    // Inside selected Department Module
+    picker.classList.add('hidden');
+    detail.classList.remove('hidden');
+    const d = state.activeModuleDept;
+    const st = DEPT_STYLES[d] || DEPT_STYLES['ER'];
+    document.getElementById('activeModuleBanner').style.background = st.bg;
+    document.getElementById('activeModuleBanner').style.color = st.fg;
+    document.getElementById('activeModuleBanner').innerHTML = `
+      <div>
+        <div class="m-sub">โมดูลแผนก (เจ้าของสังกัด)</div>
+        <div class="m-title">${d}</div>
+      </div>
+      <button class="chip" style="border:none; background:rgba(255,255,255,0.75); color:${st.fg}; font-weight:700;" onclick="exitModule()">
+        <i class="fa-solid fa-grid-2"></i> เปลี่ยนโมดูล
+      </button>
+    `;
+
+    const scoped = state.oncalls.filter(x => x.dept === d);
     document.getElementById('stat-wait').textContent = scoped.filter(x => x.status === 'WAITING').length;
     document.getElementById('stat-accept').textContent = scoped.filter(x => x.status === 'ACCEPTED').length;
     document.getElementById('stat-done').textContent = scoped.filter(x => x.status === 'CONFIRMED').length;
@@ -625,25 +765,41 @@
     const list = scoped.filter(x => state.filterRole === 'ALL' || x.role === state.filterRole).slice().reverse();
     const container = document.getElementById('homeList');
     if (!list.length) {
-      container.innerHTML = `<div class="glass-card" style="text-align:center; color:var(--muted);">ยังไม่มีรายการ On Call ในส่วนนี้<br><button class="btn btn-yellow" style="margin-top:10px;" onclick="switchTab('add')">+ เพิ่มเวร On Call</button></div>`;
+      container.innerHTML = `<div class="glass-card" style="text-align:center; color:var(--muted);">ยังไม่มีรายการ On Call ในโมดูล ${d}<br><button class="btn btn-yellow" style="margin-top:10px;" onclick="switchTab('add')">+ เพิ่มเวร On Call</button></div>`;
       return;
     }
 
     container.innerHTML = list.map(item => {
       const badgeText = item.status === 'WAITING' ? 'รอตอบรับ' : (item.status === 'ACCEPTED' ? 'รอหัวหน้ายืนยัน' : 'เสร็จสมบูรณ์');
       const dCls = deptClass(item.dept);
+      const workDept = item.workDept || item.dept;
+      const receiptType = item.status === 'WAITING' ? 'CALL' : 'ACCEPT';
       return `
-        <div class="call-item dept-border-${dCls}" onclick="openCallAction('${item.id}')">
-          <div class="call-item-head">
-            <div><span class="dept-pill pill-${dCls}">${item.dept}</span> <strong style="font-size:15px;">${item.role}</strong></div>
+        <div class="call-item dept-border-${dCls}">
+          <div class="call-item-head" onclick="openCallAction('${item.id}')" style="cursor:pointer;">
+            <div>
+              <span class="dept-pill pill-${dCls}">${item.dept}</span>
+              <strong style="font-size:15px;">${item.role}</strong>
+              <div style="margin-top:4px;">
+                <span class="work-badge"><i class="fa-solid fa-location-dot"></i> ปฏิบัติงานที่: ${workDept}</span>
+              </div>
+            </div>
             <span class="status-badge status-${item.status}">● ${badgeText}</span>
           </div>
-          <div class="detail-grid">
+          <div class="detail-grid" onclick="openCallAction('${item.id}')" style="cursor:pointer;">
             <div><span class="lbl">วันที่</span><span class="val">${formatThaiDate(item.date)}</span></div>
             <div><span class="lbl">เวร</span><span class="val">${item.shift}</span></div>
             <div><span class="lbl">ผู้รับ On Call</span><span class="val">${item.accepterName || 'รอลงชื่อตอบรับ'}</span></div>
             <div><span class="lbl">แทน</span><span class="val">${item.replaceFor || '-'}</span></div>
             <div style="grid-column:1/-1;"><span class="lbl">สาเหตุ</span><span class="val">${item.reason || '-'}</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-sm" style="background:#EFECE3; color:var(--charcoal);" onclick="openReceiptById('${item.id}', '${receiptType}')">
+              <i class="fa-solid fa-image"></i> ดูภาพ/แชร์ลิงก์
+            </button>
+            <button class="btn-sm" style="background:var(--charcoal); color:#FFE066;" onclick="openCallAction('${item.id}')">
+              <i class="fa-solid fa-pen-nib"></i> ${item.status === 'WAITING' ? 'ตอบรับเวร' : (item.status === 'ACCEPTED' ? 'หัวหน้ายืนยัน' : 'ดูรายละเอียด')}
+            </button>
           </div>
         </div>`;
     }).join('');
@@ -651,24 +807,31 @@
 
   function createOnCall() {
     const id = 'OC' + Date.now().toString().slice(-6);
-    const role = document.getElementById('add-role').value;
     const dept = document.getElementById('add-dept').value;
+    const workDept = document.getElementById('add-work-dept').value;
+    const role = document.getElementById('add-role').value;
     const date = document.getElementById('add-date').value || new Date().toISOString().split('T')[0];
     const shift = document.getElementById('add-shift').value;
     const replaceFor = document.getElementById('add-replace').value.trim();
     const reason = document.getElementById('add-reason').value.trim();
-    if (!replaceFor || !reason) { showToast('กรุณากรอกข้อมูลแทนใครและสาเหตุให้ครบ'); return; }
+    if (!replaceFor || !reason) {
+      playSound('error');
+      showToast('กรุณากรอกข้อมูลแทนใครและสาเหตุให้ครบ');
+      return;
+    }
 
     const rec = {
       id, createdAt: new Date().toLocaleString('th-TH'),
-      role, dept, date, shift, replaceFor, reason,
+      role, dept, workDept, date, shift, replaceFor, reason,
       status: 'WAITING', headCreate: state.heads[dept] || '',
       accepterName: '', accepterSign: '', acceptedAt: '',
       headConfirmName: '', headConfirmSign: '', confirmedAt: ''
     };
     state.oncalls.push(rec);
+    state.activeModuleDept = dept;
     persistLocal();
     apiPost({ action: 'add_call', data: rec });
+    playSound('save');
     showToast('สร้างใบเรียก On Call แล้ว');
     openReceiptModal(rec, 'CALL');
     renderHome();
@@ -698,14 +861,43 @@
     sigCanvas.onmousedown = start; sigCanvas.onmousemove = move; window.onmouseup = end;
     sigCanvas.ontouchstart = start; sigCanvas.ontouchmove = move; sigCanvas.ontouchend = end;
   }
-  function clearSig() { if (!sigCanvas) return; sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height); hasDrawn = false; }
+  function clearSig() {
+    playSound('click');
+    if (!sigCanvas) return;
+    sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+    hasDrawn = false;
+  }
 
   function renderRespondView(id) {
     const box = document.getElementById('respondContent');
     if (!id) {
       const pending = state.oncalls.filter(x => x.status !== 'CONFIRMED').slice().reverse();
-      box.innerHTML = `<div class="glass-card"><h3 style="margin:0 0 10px;">เลือกรายการเพื่อตอบรับ / ยืนยัน</h3>${
-        pending.length ? pending.map(x => `<div class="call-item dept-border-${deptClass(x.dept)}" onclick="renderRespondView('${x.id}')"><span class="dept-pill pill-${deptClass(x.dept)}">${x.dept}</span> <strong>${x.role}</strong><div style="font-size:12px; margin-top:4px;">วันที่ ${formatThaiDate(x.date)} • เวร${x.shift} • แทน ${x.replaceFor}</div></div>`).join('') : '<div style="color:var(--muted);">ไม่มีรายการค้างดำเนินการ</div>'
+      box.innerHTML = `<div class="glass-card"><h3 style="margin:0 0 10px;">รายการรอตอบรับ / รอยืนยัน</h3>${
+        pending.length ? pending.map(x => {
+          const rType = x.status === 'WAITING' ? 'CALL' : 'ACCEPT';
+          const wd = x.workDept || x.dept;
+          return `
+            <div class="call-item dept-border-${deptClass(x.dept)}">
+              <div onclick="renderRespondView('${x.id}')" style="cursor:pointer;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div><span class="dept-pill pill-${deptClass(x.dept)}">${x.dept}</span> <strong>${x.role}</strong></div>
+                  <span class="status-badge status-${x.status}">${x.status === 'WAITING' ? 'รอตอบรับ' : 'รอหัวหน้ายืนยัน'}</span>
+                </div>
+                <div style="font-size:12px; margin-top:6px;">
+                  <strong>ปฏิบัติงานที่:</strong> ${wd} | <strong>วันที่:</strong> ${formatThaiDate(x.date)} (${x.shift})<br>
+                  <strong>แทน:</strong> ${x.replaceFor}
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="btn-sm" style="background:#EFECE3; color:var(--charcoal);" onclick="openReceiptById('${x.id}', '${rType}')">
+                  <i class="fa-solid fa-share-nodes"></i> ดูภาพ/แชร์ลิงก์
+                </button>
+                <button class="btn-sm" style="background:var(--charcoal); color:#FFE066;" onclick="renderRespondView('${x.id}')">
+                  <i class="fa-solid fa-pen-nib"></i> ${x.status === 'WAITING' ? 'กดตอบรับ' : 'กดยืนยัน'}
+                </button>
+              </div>
+            </div>`;
+        }).join('') : '<div style="color:var(--muted);">ไม่มีรายการค้างดำเนินการ</div>'
       }</div>`;
       return;
     }
@@ -727,8 +919,11 @@
       return;
     }
 
+    const workDept = item.workDept || item.dept;
     const infoHtml = `
       <div class="detail-grid" style="margin:10px 0 14px; background:#fff; padding:12px; border-radius:16px;">
+        <div><span class="lbl">โมดูลแผนก</span><span class="val">${item.dept}</span></div>
+        <div><span class="lbl">สถานที่ปฏิบัติงานจริง</span><span class="val">${workDept}</span></div>
         <div><span class="lbl">วันที่</span><span class="val">${formatThaiDate(item.date)}</span></div>
         <div><span class="lbl">เวร</span><span class="val">${item.shift}</span></div>
         <div><span class="lbl">แทนใคร</span><span class="val">${item.replaceFor}</span></div>
@@ -755,7 +950,7 @@
             <div class="sig-wrap"><canvas id="sigPad" class="sig-pad"></canvas></div>
           </div>
           <button class="btn btn-dark" onclick="submitAccept('${item.id}')"><i class="fa-solid fa-check"></i> ยืนยันรับ & สร้างใบตอบรับ</button>
-          <button class="btn btn-soft" style="margin-top:8px;" onclick="openReceiptModal(state.oncalls.find(x=>String(x.id).trim()==='${cleanId}'), 'CALL')">ดูใบเรียก On Call</button>
+          <button class="btn btn-soft" style="margin-top:8px;" onclick="openReceiptById('${item.id}', 'CALL')"><i class="fa-solid fa-image"></i> ดูภาพ/แชร์ใบเรียก On Call</button>
         </div>`;
       setTimeout(initSignaturePad, 60);
     } else if (item.status === 'ACCEPTED') {
@@ -767,7 +962,7 @@
             <span class="status-badge status-ACCEPTED">รอหัวหน้ายืนยัน</span>
           </div>
           ${infoHtml}
-          <div class="form-group"><label class="form-label">หัวหน้าแผนกผู้ยืนยัน</label><input type="text" id="confirm-head-name" value="${headName}" /></div>
+          <div class="form-group"><label class="form-label">หัวหน้าแผนกผู้ยืนยัน (${item.dept})</label><input type="text" id="confirm-head-name" value="${headName}" /></div>
           <div class="form-group">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <label class="form-label">ลายมือชื่อหัวหน้ายืนยัน</label>
@@ -776,22 +971,22 @@
             <div class="sig-wrap"><canvas id="sigPad" class="sig-pad"></canvas></div>
           </div>
           <button class="btn btn-dark" onclick="submitHeadConfirm('${item.id}')"><i class="fa-solid fa-shield-check"></i> หัวหน้ายืนยันอนุมัติ</button>
-          <button class="btn btn-soft" style="margin-top:8px;" onclick="openReceiptModal(state.oncalls.find(x=>String(x.id).trim()==='${cleanId}'), 'ACCEPT')">ดูใบตอบรับ On Call</button>
+          <button class="btn btn-soft" style="margin-top:8px;" onclick="openReceiptById('${item.id}', 'ACCEPT')"><i class="fa-solid fa-image"></i> ดูภาพ/แชร์ใบตอบรับ On Call</button>
         </div>`;
       setTimeout(initSignaturePad, 60);
     } else {
       box.innerHTML = `
         <div class="glass-card" style="text-align:center;">
           <span class="status-badge status-CONFIRMED">ยืนยันเสร็จสมบูรณ์แล้ว</span>
-          <h3 style="margin:10px 0 4px;">${item.role} • ${item.dept}</h3>
+          <h3 style="margin:10px 0 4px;">${item.role} • โมดูล ${item.dept}</h3>
           ${infoHtml}
-          <button class="btn btn-yellow" onclick="openReceiptModal(state.oncalls.find(x=>String(x.id).trim()==='${cleanId}'), 'ACCEPT')">เปิดใบตอบรับ On Call (แชร์/PNG)</button>
+          <button class="btn btn-yellow" onclick="openReceiptById('${item.id}', 'ACCEPT')"><i class="fa-solid fa-share-nodes"></i> เปิดใบตอบรับ On Call (แชร์/PNG)</button>
         </div>`;
     }
   }
 
   function submitAccept(id) {
-    if (!hasDrawn) { showToast('กรุณาลงลายมือชื่อก่อนยืนยัน'); return; }
+    if (!hasDrawn) { playSound('error'); showToast('กรุณาลงลายมือชื่อก่อนยืนยัน'); return; }
     const item = state.oncalls.find(x => String(x.id).trim() === String(id).trim());
     item.status = 'ACCEPTED';
     item.accepterName = document.getElementById('resp-name').value;
@@ -799,13 +994,14 @@
     item.acceptedAt = new Date().toLocaleString('th-TH');
     persistLocal();
     apiPost({ action: 'accept_call', data: item });
+    playSound('success');
     showToast('บันทึกการตอบรับแล้ว');
     openReceiptModal(item, 'ACCEPT');
     renderRespondView(id);
   }
 
   function submitHeadConfirm(id) {
-    if (!hasDrawn) { showToast('กรุณาลงลายมือชื่อหัวหน้า'); return; }
+    if (!hasDrawn) { playSound('error'); showToast('กรุณาลงลายมือชื่อหัวหน้า'); return; }
     const item = state.oncalls.find(x => String(x.id).trim() === String(id).trim());
     item.status = 'CONFIRMED';
     item.headConfirmName = document.getElementById('confirm-head-name').value;
@@ -813,6 +1009,7 @@
     item.confirmedAt = new Date().toLocaleString('th-TH');
     persistLocal();
     apiPost({ action: 'confirm_call', data: item });
+    playSound('success');
     showToast('หัวหน้ายืนยันเสร็จสมบูรณ์');
     openReceiptModal(item, 'ACCEPT');
     renderRespondView(id);
@@ -823,16 +1020,18 @@
     const title = isCall ? 'ใบเรียก on call' : 'ใบตอบรับ on call';
     const link = `${getBaseUrl()}?id=${item.id}&mode=${isCall ? 'accept' : 'confirm'}`;
     const style = DEPT_STYLES[item.dept] || { bg: '#FFF6CC', fg: '#222' };
+    const workDept = item.workDept || item.dept;
     state.activeReceiptUrl = link;
     state.activeReceiptTitle = `${isCall ? 'call' : 'accept'}-${item.id}`;
-    state.activeShareText = `${title} #${item.id}\nแผนก: ${item.dept} (${item.role})\nวันที่: ${formatThaiDate(item.date)} เวร: ${item.shift}\nแทน: ${item.replaceFor}\nสาเหตุ: ${item.reason}\n${isCall ? 'กดรับ On Call ที่ลิงก์นี้' : 'หัวหน้ากดยืนยันที่ลิงก์นี้'}:\n${link}`;
+    state.activeShareText = `${title} #${item.id}\nโมดูล: ${item.dept} (${item.role})\nสถานที่ปฏิบัติงาน: ${workDept}\nวันที่: ${formatThaiDate(item.date)} เวร: ${item.shift}\nแทน: ${item.replaceFor}\nสาเหตุ: ${item.reason}\n${isCall ? 'กดรับ On Call ที่ลิงก์นี้' : 'หัวหน้ากดยืนยันที่ลิงก์นี้'}:\n${link}`;
 
     document.getElementById('receiptCapture').innerHTML = `
       <div class="receipt-banner" style="background:${style.bg}; color:${style.fg};">
         <div style="font-size:11px; letter-spacing:1px; opacity:0.85;">ON calling • KHONSAN HOSPITAL</div>
         <div style="font-size:21px; font-weight:700; margin:2px 0;">${title}</div>
-        <div style="font-size:12px;">แผนก <strong>${item.dept}</strong> | เลขที่ #${item.id}</div>
+        <div style="font-size:12px;">โมดูล <strong>${item.dept}</strong> | เลขที่ #${item.id}</div>
       </div>
+      <div class="receipt-row"><span>สถานที่ปฏิบัติงาน</span><strong>${workDept}</strong></div>
       <div class="receipt-row"><span>วันที่ปฏิบัติงาน</span><strong>${formatThaiDate(item.date)}</strong></div>
       <div class="receipt-row"><span>เวร / เวลา</span><strong>${item.shift} (${SHIFT_TIMES[item.shift] || ''})</strong></div>
       <div class="receipt-row"><span>กลุ่มบุคลากร</span><strong>${item.role}</strong></div>
@@ -850,9 +1049,10 @@
     document.getElementById('receiptModal').classList.add('open');
     new QRCode(document.getElementById('qrTarget'), { text: link, width: 112, height: 112 });
   }
-  function closeModal() { document.getElementById('receiptModal').classList.remove('open'); }
+  function closeModal() { playSound('click'); document.getElementById('receiptModal').classList.remove('open'); }
 
   async function shareImageAndLink() {
+    playSound('share');
     try {
       const canvas = await html2canvas(document.getElementById('receiptCapture'), { scale: 2, backgroundColor: '#FFFDF8' });
       const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
@@ -882,6 +1082,7 @@
   }
 
   async function downloadReceiptPNG() {
+    playSound('share');
     const canvas = await html2canvas(document.getElementById('receiptCapture'), { scale: 2, backgroundColor: '#FFFDF8' });
     const a = document.createElement('a');
     a.download = state.activeReceiptTitle + '.png';
@@ -891,6 +1092,7 @@
   }
 
   async function copyLinkOnly() {
+    playSound('click');
     await navigator.clipboard.writeText(state.activeReceiptUrl);
     showToast('คัดลอกลิงก์เรียบร้อย');
   }
@@ -898,12 +1100,20 @@
   function getFilteredReportRows() {
     const m = document.getElementById('rep-month').value;
     const d = document.getElementById('rep-dept').value;
-    return state.oncalls.filter(x => {
-      const okDept = d === 'ALL' || x.dept === d;
-      const iso = String(x.date || '').split('T')[0];
-      const okMonth = m === 'ALL' || (iso.split('-')[1] === m);
-      return okDept && okMonth;
-    });
+    return state.oncalls
+      .filter(x => {
+        const okDept = d === 'ALL' || x.dept === d;
+        const iso = String(x.date || '').split('T')[0];
+        const okMonth = m === 'ALL' || (iso.split('-')[1] === m);
+        return okDept && okMonth;
+      })
+      .sort((a, b) => {
+        const nameA = String(a.accepterName || 'ยังไม่ระบุชื่อ');
+        const nameB = String(b.accepterName || 'ยังไม่ระบุชื่อ');
+        const cmp = nameA.localeCompare(nameB, 'th');
+        if (cmp !== 0) return cmp;
+        return String(a.date || '').localeCompare(String(b.date || ''));
+      });
   }
 
   function renderReports() {
@@ -915,23 +1125,33 @@
     document.getElementById('historyCount').textContent = total + ' รายการ';
 
     document.getElementById('historyList').innerHTML = state.oncalls.slice().reverse().map(x => `
-      <div class="hist-card" onclick="openCallAction('${x.id}')">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <span class="dept-pill pill-${deptClass(x.dept)}">${x.dept} • ${x.role}</span>
-          <span style="font-size:11px; color:${x.status==='CONFIRMED'?'#4ADE80':'#FFE066'}; font-weight:600;">${x.status}</span>
+      <div class="hist-card">
+        <div onclick="openCallAction('${x.id}')" style="cursor:pointer;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="dept-pill pill-${deptClass(x.dept)}">${x.dept} • ${x.role}</span>
+            <span style="font-size:11px; color:${x.status==='CONFIRMED'?'#4ADE80':'#FFE066'}; font-weight:600;">${x.status}</span>
+          </div>
+          <div style="font-size:13px;"><strong>สถานที่ปฏิบัติงาน:</strong> ${x.workDept || x.dept} | <strong>วันที่:</strong> ${formatThaiDate(x.date)} (${x.shift})</div>
+          <div style="font-size:12.5px; opacity:0.9;"><strong>ผู้รับ:</strong> ${x.accepterName || 'รอตอบรับ'} | <strong>แทน:</strong> ${x.replaceFor}</div>
+          <div style="font-size:12px; opacity:0.72; margin-top:2px;"><strong>สาเหตุ:</strong> ${x.reason}</div>
         </div>
-        <div style="font-size:13px;"><strong>วันที่:</strong> ${formatThaiDate(x.date)} | <strong>เวร:</strong> ${x.shift}</div>
-        <div style="font-size:12.5px; opacity:0.9;"><strong>ผู้รับ:</strong> ${x.accepterName || 'รอตอบรับ'} | <strong>แทน:</strong> ${x.replaceFor}</div>
-        <div style="font-size:12px; opacity:0.72; margin-top:2px;"><strong>สาเหตุ:</strong> ${x.reason}</div>
+        <div style="margin-top:8px; display:flex; justify-content:flex-end;">
+          <button class="btn-sm" style="background:rgba(255,255,255,0.14); color:#FFE066;" onclick="openReceiptById('${x.id}', '${x.status==='WAITING'?'CALL':'ACCEPT'}')">
+            <i class="fa-solid fa-share-nodes"></i> ดูภาพ/แชร์ลิงก์
+          </button>
+        </div>
       </div>
     `).join('') || '<div style="opacity:0.6; font-size:13px;">ยังไม่มีประวัติ</div>';
   }
 
   function exportCSV() {
+    playSound('share');
     const rowsData = getFilteredReportRows();
-    const headers = ['ชื่อ','วันที่','เวร','เวลาปฏิบัติงาน','แทน','สาเหตุ on call','ลงชื่อผู้ปฏิบัติงาน on call','ลงชื่อหัวหน้า'];
+    const headers = ['ชื่อผู้ปฏิบัติงาน','โมดูลแผนก','สถานที่ปฏิบัติงาน','วันที่','เวร','เวลาปฏิบัติงาน','แทน','สาเหตุ on call','ลงชื่อผู้ปฏิบัติงาน on call','ลงชื่อหัวหน้า'];
     const rows = [headers.join(',')].concat(rowsData.map(o => [
-      o.accepterName || '-',
+      o.accepterName || 'ยังไม่ระบุชื่อ',
+      o.dept || '-',
+      o.workDept || o.dept || '-',
       formatThaiDate(o.date),
       o.shift || '-',
       SHIFT_TIMES[o.shift] || '-',
@@ -943,26 +1163,40 @@
     const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'oncall-table-report.csv';
+    a.download = 'oncall-report-by-person.csv';
     a.click();
-    showToast('ส่งออกไฟล์ Sheet (CSV) แล้ว');
+    showToast('ส่งออกไฟล์ Sheet (CSV) เรียงตามชื่อแล้ว');
   }
 
   async function exportPDF() {
     const data = getFilteredReportRows();
-    if (!data.length) { showToast('ไม่มีข้อมูลสำหรับออกรายงาน'); return; }
-    showToast('กำลังสร้างไฟล์ PDF A4 (TH Sarabun)...');
+    if (!data.length) { playSound('error'); showToast('ไม่มีข้อมูลสำหรับออกรายงาน'); return; }
+    playSound('share');
+    showToast('กำลังสร้างไฟล์ PDF A4 (TH Sarabun) แยกตามรายชื่อ...');
 
     const mSel = document.getElementById('rep-month').value;
     const dSel = document.getElementById('rep-dept').value;
     const monthLabel = mSel === 'ALL' ? '................' : TH_MONTHS_FULL[parseInt(mSel, 10) - 1];
     const yearBE = new Date().getFullYear() + 543;
-    const deptLabel = dSel === 'ALL' ? '' : ` (แผนก ${dSel})`;
+    const deptLabel = dSel === 'ALL' ? '' : ` (โมดูล ${dSel})`;
 
-    const ROWS_PER_PAGE = 14;
+    // Build rows with person-group separator rows
+    const renderItems = [];
+    let currentPerson = null;
+    data.forEach(o => {
+      const pName = String(o.accepterName || 'ยังไม่ระบุชื่อผู้ปฏิบัติงาน');
+      if (pName !== currentPerson) {
+        currentPerson = pName;
+        const count = data.filter(x => String(x.accepterName || 'ยังไม่ระบุชื่อผู้ปฏิบัติงาน') === pName).length;
+        renderItems.push({ type: 'group', name: pName, count });
+      }
+      renderItems.push({ type: 'row', data: o });
+    });
+
+    const ITEMS_PER_PAGE = 16;
     const pages = [];
-    for (let i = 0; i < data.length; i += ROWS_PER_PAGE) {
-      pages.push(data.slice(i, i + ROWS_PER_PAGE));
+    for (let i = 0; i < renderItems.length; i += ITEMS_PER_PAGE) {
+      pages.push(renderItems.slice(i, i + ITEMS_PER_PAGE));
     }
 
     const stage = document.getElementById('pdfStage');
@@ -977,35 +1211,42 @@
           <table class="a4-table">
             <thead>
               <tr>
-                <th style="width:14%;">ชื่อ</th>
-                <th style="width:11%;">วันที่</th>
-                <th style="width:8%;">เวร</th>
-                <th style="width:12%;">เวลาปฏิบัติงาน</th>
-                <th style="width:12%;">แทน</th>
-                <th style="width:15%;">สาเหตุ on call</th>
-                <th style="width:14%;">ลงชื่อผู้ปฏิบัติงาน on call</th>
-                <th style="width:14%;">ลงชื่อหัวหน้า</th>
+                <th style="width:13%;">ชื่อ</th>
+                <th style="width:10%;">สถานที่ปฏิบัติงาน</th>
+                <th style="width:10%;">วันที่</th>
+                <th style="width:7%;">เวร</th>
+                <th style="width:11%;">เวลาปฏิบัติงาน</th>
+                <th style="width:11%;">แทน</th>
+                <th style="width:14%;">สาเหตุ on call</th>
+                <th style="width:12%;">ลงชื่อผู้ปฏิบัติงาน</th>
+                <th style="width:12%;">ลงชื่อหัวหน้า</th>
               </tr>
             </thead>
             <tbody>
-              ${slice.map(o => `
-                <tr>
-                  <td class="left">${o.accepterName || '-'}</td>
-                  <td>${formatThaiDate(o.date)}</td>
-                  <td>${o.shift || '-'}</td>
-                  <td>${SHIFT_TIMES[o.shift] || '-'}</td>
-                  <td class="left">${o.replaceFor || '-'}</td>
-                  <td class="left">${o.reason || '-'}</td>
-                  <td>
-                    ${o.accepterSign ? `<img class="a4-sig-img" src="${o.accepterSign}" />` : ''}
-                    <div style="font-size:10px;">${o.accepterName || ''}</div>
-                  </td>
-                  <td>
-                    ${o.headConfirmSign ? `<img class="a4-sig-img" src="${o.headConfirmSign}" />` : ''}
-                    <div style="font-size:10px;">${o.headConfirmName || ''}</div>
-                  </td>
-                </tr>
-              `).join('')}
+              ${slice.map(entry => {
+                if (entry.type === 'group') {
+                  return `<tr class="a4-group-row"><td colspan="9">ผู้ปฏิบัติงาน: ${entry.name} (${entry.count} เวร)</td></tr>`;
+                }
+                const o = entry.data;
+                return `
+                  <tr>
+                    <td class="left">${o.accepterName || '-'}</td>
+                    <td>${o.workDept || o.dept || '-'}</td>
+                    <td>${formatThaiDate(o.date)}</td>
+                    <td>${o.shift || '-'}</td>
+                    <td>${SHIFT_TIMES[o.shift] || '-'}</td>
+                    <td class="left">${o.replaceFor || '-'}</td>
+                    <td class="left">${o.reason || '-'}</td>
+                    <td>
+                      ${o.accepterSign ? `<img class="a4-sig-img" src="${o.accepterSign}" />` : ''}
+                      <div style="font-size:9.5px;">${o.accepterName || ''}</div>
+                    </td>
+                    <td>
+                      ${o.headConfirmSign ? `<img class="a4-sig-img" src="${o.headConfirmSign}" />` : ''}
+                      <div style="font-size:9.5px;">${o.headConfirmName || ''}</div>
+                    </td>
+                  </tr>`;
+              }).join('')}
             </tbody>
           </table>
           <div style="text-align:right; font-size:11px; margin-top:10px; color:#555;">หน้า ${p + 1} / ${pages.length} • KHONSAN HOSPITAL</div>
@@ -1019,6 +1260,7 @@
 
     stage.innerHTML = '';
     pdf.save(`ON-calling-A4-${yearBE}.pdf`);
+    playSound('success');
     showToast('ส่งออกไฟล์ PDF A4 สำเร็จแล้ว');
   }
 
@@ -1047,18 +1289,20 @@
     document.querySelectorAll('[data-head]').forEach(el => { state.heads[el.dataset.head] = el.value.trim(); });
     persistLocal();
     apiPost({ action: 'save_settings', staff: state.staff, heads: state.heads });
+    playSound('save');
     showToast('บันทึกหัวหน้าแผนกขึ้น Google Sheets แล้ว');
   }
 
   function addStaffMember() {
     const name = document.getElementById('new-staff-name').value.trim();
     const role = document.getElementById('new-staff-role').value;
-    if (!name) { showToast('กรุณากรอกชื่อ-สกุล'); return; }
+    if (!name) { playSound('error'); showToast('กรุณากรอกชื่อ-สกุล'); return; }
     const newItem = { id: 'S' + Date.now(), name, role };
     state.staff.push(newItem);
     document.getElementById('new-staff-name').value = '';
     persistLocal();
     apiPost({ action: 'add_staff', item: newItem });
+    playSound('save');
     renderSettings();
     showToast('เพิ่มรายชื่อลง Google Sheets แล้ว');
   }
@@ -1069,6 +1313,7 @@
     state.staff.splice(idx, 1);
     persistLocal();
     apiPost({ action: 'delete_staff', id: target.id || '', name: target.name });
+    playSound('delete');
     renderSettings();
     showToast('ลบรายชื่อออกจาก Google Sheets แล้ว');
   }
@@ -1084,6 +1329,7 @@
 
   document.querySelectorAll('#homeRoleChips .chip').forEach(btn => {
     btn.onclick = () => {
+      playSound('click');
       document.querySelectorAll('#homeRoleChips .chip').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       state.filterRole = btn.dataset.role;
@@ -1092,6 +1338,7 @@
   });
 
   // Init & Real-time Auto Sync
+  updateSoundIcon();
   document.getElementById('add-date').value = new Date().toISOString().split('T')[0];
   const params = new URLSearchParams(window.location.search);
   const linkId = params.get('id');
