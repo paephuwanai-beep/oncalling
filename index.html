@@ -437,15 +437,8 @@
     </div>
   </section>
 
-  <!-- VIEW 5: SETTINGS & DATABASE -->
+  <!-- VIEW 5: SETTINGS (เอาช่องกรอกลิงก์ออกแล้ว ซิงค์ชีต staff 2 ทาง) -->
   <section id="view-settings" class="hidden">
-    <div class="glass-card" style="background:linear-gradient(145deg,#FFF4BF,#FFE066);">
-      <h3 style="margin:0 0 6px; font-size:16px;"><i class="fa-solid fa-database"></i> ฐานข้อมูล Google Sheets (Real-time)</h3>
-      <p style="margin:0 0 10px; font-size:12px;">ฝัง URL ไว้ในโค้ดแล้ว (สามารถปรับเปลี่ยนชั่วคราวได้ที่นี่)</p>
-      <input type="text" id="setting-gas-url" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:8px;" />
-      <button class="btn btn-dark" onclick="saveGasUrl()">บันทึกและซิงค์ข้อมูลทันที</button>
-    </div>
-
     <div class="glass-card">
       <h3 style="margin:0 0 10px; font-size:16px;">หัวหน้าแผนก (บันทึกขึ้น Google Sheets)</h3>
       <div id="headsSettingsContainer"></div>
@@ -453,7 +446,8 @@
     </div>
 
     <div class="glass-card">
-      <h3 style="margin:0 0 10px; font-size:16px;">รายชื่อบุคลากร (เพิ่ม/ลบใน Google Sheets)</h3>
+      <h3 style="margin:0 0 6px; font-size:16px;">รายชื่อบุคลากร (ซิงค์ชีต staff อัตโนมัติ)</h3>
+      <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">สามารถเพิ่ม/ลบจากหน้านี้ หรือแก้แถวในชีต <strong>staff</strong> บน Google Sheets โดยตรงได้เลย</p>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
         <input type="text" id="new-staff-name" placeholder="ชื่อ-สกุล" />
         <select id="new-staff-role">
@@ -500,7 +494,7 @@
 <script>
   /**
    * ========================================================
-   * 1. ใส่ Web App URL จาก Google Apps Script ตรงนี้ได้เลยครับ
+   * ใส่ Web App URL จาก Google Apps Script ตรงนี้ได้เลยครับ
    * ========================================================
    */
   const HARDCODED_GAS_URL = 'https://script.google.com/macros/s/AKfycbx71tlr-2x1JlpNTL0gHK-XOjS5z1_JQEmyLd9RBm6vevRbtAHcuxBbCtOe15DyYNRP/exec';
@@ -525,7 +519,6 @@
 
   function deptClass(dept) { return (DEPT_STYLES[dept] && DEPT_STYLES[dept].cls) || 'ER'; }
 
-  // Normalize old role labels seamlessly
   function normalizeRole(role) {
     const r = String(role || '').trim();
     if (r === 'พยาบาล' || r.toUpperCase().includes('RN')) return 'พยาบาลวิชาชีพ (RN)';
@@ -599,10 +592,8 @@
     return url && url.startsWith('https://script.google.com/') && !url.includes('YOUR_SCRIPT_ID');
   }
 
-  const initialUrl = localStorage.getItem('oncall_gas_url') || (isConfiguredGasUrl(HARDCODED_GAS_URL) ? HARDCODED_GAS_URL : '');
-
   let state = {
-    gasUrl: initialUrl,
+    gasUrl: isConfiguredGasUrl(HARDCODED_GAS_URL) ? HARDCODED_GAS_URL : '',
     oncalls: JSON.parse(localStorage.getItem('oncall_data') || '[]').map(x => ({ ...x, role: normalizeRole(x.role) })),
     staff: JSON.parse(localStorage.getItem('oncall_staff') || JSON.stringify([
       { id: 'S1', name: 'พว.ภูวนัย จุลนัน', role: 'พยาบาลวิชาชีพ (RN)' },
@@ -664,8 +655,8 @@
 
   async function syncFromCloud(showMsg = false) {
     if (!isConfiguredGasUrl(state.gasUrl)) {
-      setOnlineUI(false, 'Local Mode (ใส่ URL ในโค้ด/ตั้งค่า)');
-      if (showMsg) { playSound('error'); showToast('กรุณาใส่ Web App URL ของ Google Apps Script'); }
+      setOnlineUI(false, 'Local Mode (ใส่ URL ในโค้ด index.html)');
+      if (showMsg) { playSound('error'); showToast('กรุณาใส่ Web App URL ในบรรทัด HARDCODED_GAS_URL'); }
       return;
     }
     if (state.isSyncing) return;
@@ -742,7 +733,6 @@
 
   function showAlreadyAcceptedPopup(item) {
     const role = normalizeRole(item.role);
-    // หาว่ารายการที่ยังไม่มีผู้ตอบรับ (WAITING) ในกลุ่มตำแหน่งเดียวกัน จากทุกแผนก
     const otherWaiting = state.oncalls.filter(x =>
       x.status === 'WAITING' &&
       normalizeRole(x.role) === role &&
@@ -1012,7 +1002,6 @@
       return;
     }
 
-    // ถ้าเปิดผ่านลิงก์ตอบรับ (mode=accept) แต่รายการนี้มีผู้รับไปแล้ว ให้เด้ง Popup แจ้งเตือน
     if (state.linkMode === 'accept' && item.status !== 'WAITING' && state.popupShownForId !== cleanId) {
       state.popupShownForId = cleanId;
       setTimeout(() => showAlreadyAcceptedPopup(item), 150);
@@ -1123,15 +1112,16 @@
     const style = DEPT_STYLES[item.dept] || { bg: '#FFF6CC', fg: '#222' };
     const workDept = item.workDept || item.dept;
     const normRole = normalizeRole(item.role);
-    state.activeReceiptUrl = link;
-    state.activeReceiptTitle = `${isCall ? 'call' : 'accept'}-${item.id}`;
-    state.activeShareText = let statusLine = 'รอตอบรับ';
+
+    let statusLine = 'รอตอบรับ';
     if (item.status === 'ACCEPTED') {
       statusLine = `คุณ${item.accepterName || '-'} ตอบรับแล้ว`;
     } else if (item.status === 'CONFIRMED') {
       statusLine = `คุณ${item.accepterName || '-'} ตอบรับแล้ว (หัวหน้ายืนยันเรียบร้อย)`;
     }
 
+    state.activeReceiptUrl = link;
+    state.activeReceiptTitle = `${isCall ? 'call' : 'accept'}-${item.id}`;
     state.activeShareText =
       `${title} #${item.id}\n` +
       `สถานะ: ${statusLine}\n` +
@@ -1148,6 +1138,7 @@
         <div style="font-size:21px; font-weight:700; margin:2px 0;">${title}</div>
         <div style="font-size:12px;">แผนกสังกัด <strong>${item.dept}</strong> | เลขที่ #${item.id}</div>
       </div>
+      <div class="receipt-row"><span>สถานะ</span><strong>${statusLine}</strong></div>
       <div class="receipt-row"><span>สถานที่ปฏิบัติงาน</span><strong>${workDept}</strong></div>
       <div class="receipt-row"><span>วันที่ปฏิบัติงาน</span><strong>${formatThaiDate(item.date)}</strong></div>
       <div class="receipt-row"><span>เวร / เวลา</span><strong>${item.shift} (${SHIFT_TIMES[item.shift] || ''})</strong></div>
@@ -1381,7 +1372,6 @@
   }
 
   function renderSettings() {
-    document.getElementById('setting-gas-url').value = state.gasUrl;
     document.getElementById('headsSettingsContainer').innerHTML = DEPTS.map(d => `
       <div class="form-group">
         <label class="form-label">หัวหน้าแผนก <span class="dept-pill pill-${deptClass(d)}">${d}</span></label>
@@ -1395,16 +1385,10 @@
       </div>`).join('');
   }
 
-  function saveGasUrl() {
-    state.gasUrl = document.getElementById('setting-gas-url').value.trim();
-    localStorage.setItem('oncall_gas_url', state.gasUrl);
-    syncFromCloud(true);
-  }
-
   function saveSettings() {
     document.querySelectorAll('[data-head]').forEach(el => { state.heads[el.dataset.head] = el.value.trim(); });
     persistLocal();
-    apiPost({ action: 'save_settings', staff: state.staff, heads: state.heads });
+    apiPost({ action: 'save_settings', heads: state.heads });
     playSound('save');
     showToast('บันทึกหัวหน้าแผนกขึ้น Google Sheets แล้ว');
   }
