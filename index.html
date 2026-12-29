@@ -161,7 +161,7 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
 
-    .form-group { margin-bottom: 12px; }
+    .form-group { margin-bottom: 12px; position: relative; }
     .form-label { font-size: 12px; font-weight: 600; margin-bottom: 5px; display: block; }
     input, select, textarea {
       width: 100%; padding: 11px 14px; border-radius: 14px;
@@ -169,6 +169,32 @@
       font-size: 14px; color: var(--charcoal); outline: none;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--charcoal); }
+
+    /* Searchable Dropdown (Combobox) */
+    .ss-wrap { position: relative; width: 100%; }
+    .ss-input-wrap { position: relative; display: flex; align-items: center; }
+    .ss-input { padding-right: 34px !important; cursor: pointer; background: #fff; }
+    .ss-input:focus { cursor: text; }
+    .ss-arrow {
+      position: absolute; right: 12px; color: var(--muted);
+      font-size: 12px; pointer-events: none; transition: transform 0.18s;
+    }
+    .ss-wrap.open .ss-arrow { transform: rotate(180deg); color: var(--charcoal); }
+    .ss-menu {
+      position: absolute; left: 0; right: 0; top: calc(100% + 5px);
+      background: #FFFDF8; border: 1px solid rgba(34,35,37,0.12);
+      border-radius: 16px; box-shadow: 0 14px 32px rgba(34,35,37,0.14);
+      max-height: 210px; overflow-y: auto; z-index: 90;
+      display: none; padding: 6px;
+    }
+    .ss-wrap.open .ss-menu { display: block; }
+    .ss-item {
+      padding: 10px 12px; border-radius: 11px; font-size: 13.5px;
+      cursor: pointer; color: var(--charcoal); display: flex;
+      justify-content: space-between; align-items: center;
+    }
+    .ss-item:hover, .ss-item.selected { background: #FFF6CC; font-weight: 600; }
+    .ss-empty { padding: 10px 12px; font-size: 12.5px; color: var(--muted); text-align: center; }
 
     .btn {
       width: 100%; padding: 13px 16px; border-radius: 16px; border: none;
@@ -327,31 +353,15 @@
       <h2 style="margin:0 0 12px; font-size:18px;">เพิ่มเวร On Call</h2>
       <div class="form-group">
         <label class="form-label">แผนกสังกัด</label>
-        <select id="add-dept">
-          <option value="ER">ER</option>
-          <option value="LR">LR</option>
-          <option value="IPD ชาย">IPD ชาย</option>
-          <option value="IPD หญิง">IPD หญิง</option>
-          <option value="OPD">OPD</option>
-        </select>
+        <div id="ss-add-dept"></div>
       </div>
       <div class="form-group">
         <label class="form-label">สถานที่ปฏิบัติงานจริง (ไปขึ้นเวรที่แผนกไหน)</label>
-        <select id="add-work-dept">
-          <option value="ER">ER</option>
-          <option value="LR">LR</option>
-          <option value="IPD ชาย">IPD ชาย</option>
-          <option value="IPD หญิง">IPD หญิง</option>
-          <option value="OPD">OPD</option>
-        </select>
+        <div id="ss-add-work-dept"></div>
       </div>
       <div class="form-group">
         <label class="form-label">กลุ่มบุคลากร</label>
-        <select id="add-role">
-          <option value="พยาบาลวิชาชีพ (RN)">พยาบาลวิชาชีพ (RN)</option>
-          <option value="ผู้ช่วยเหลือคนไข้ (NA)">ผู้ช่วยเหลือคนไข้ (NA)</option>
-          <option value="พนักงานเปล">พนักงานเปล</option>
-        </select>
+        <div id="ss-add-role"></div>
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div class="form-group">
@@ -360,18 +370,12 @@
         </div>
         <div class="form-group">
           <label class="form-label">เวร</label>
-          <select id="add-shift">
-            <option value="ดึก">ดึก (00.30 - 08.30 น.)</option>
-            <option value="เช้า">เช้า (08.30 - 16.30 น.)</option>
-            <option value="บ่าย">บ่าย (16.30 - 00.30 น.)</option>
-            <option value="BD เช้า">BD เช้า (08.30 - 12.30 น.)</option>
-            <option value="BD บ่าย">BD บ่าย (16.30 - 20.30 น.)</option>
-          </select>
+          <div id="ss-add-shift"></div>
         </div>
       </div>
       <div class="form-group">
-        <label class="form-label">แทนใคร</label>
-        <input type="text" id="add-replace" placeholder="เช่น พว.สุวนันท์ หรือ เวรเสริม" />
+        <label class="form-label">แทนใคร (ค้นหาจากรายชื่อ หรือพิมพ์เองได้)</label>
+        <div id="ss-add-replace"></div>
       </div>
       <div class="form-group">
         <label class="form-label">สาเหตุที่เรียก On Call</label>
@@ -402,24 +406,11 @@
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
         <div>
           <label class="form-label" style="font-size:11px;">เดือนที่ออกรายงาน</label>
-          <select id="rep-month">
-            <option value="ALL">ทุกเดือน</option>
-            <option value="01">มกราคม</option><option value="02">กุมภาพันธ์</option>
-            <option value="03">มีนาคม</option><option value="04">เมษายน</option>
-            <option value="05">พฤษภาคม</option><option value="06">มิถุนายน</option>
-            <option value="07">กรกฎาคม</option><option value="08">สิงหาคม</option>
-            <option value="09">กันยายน</option><option value="10">ตุลาคม</option>
-            <option value="11">พฤศจิกายน</option><option value="12">ธันวาคม</option>
-          </select>
+          <div id="ss-rep-month"></div>
         </div>
         <div>
           <label class="form-label" style="font-size:11px;">แผนกสังกัด</label>
-          <select id="rep-dept">
-            <option value="ALL">ทุกแผนก</option>
-            <option value="ER">ER</option><option value="LR">LR</option>
-            <option value="IPD ชาย">IPD ชาย</option><option value="IPD หญิง">IPD หญิง</option>
-            <option value="OPD">OPD</option>
-          </select>
+          <div id="ss-rep-dept"></div>
         </div>
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
@@ -437,7 +428,7 @@
     </div>
   </section>
 
-  <!-- VIEW 5: SETTINGS (เอาช่องกรอกลิงก์ออกแล้ว ซิงค์ชีต staff 2 ทาง) -->
+  <!-- VIEW 5: SETTINGS -->
   <section id="view-settings" class="hidden">
     <div class="glass-card">
       <h3 style="margin:0 0 10px; font-size:16px;">หัวหน้าแผนก (บันทึกขึ้น Google Sheets)</h3>
@@ -450,11 +441,7 @@
       <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">สามารถเพิ่ม/ลบจากหน้านี้ หรือแก้แถวในชีต <strong>staff</strong> บน Google Sheets โดยตรงได้เลย</p>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
         <input type="text" id="new-staff-name" placeholder="ชื่อ-สกุล" />
-        <select id="new-staff-role">
-          <option value="พยาบาลวิชาชีพ (RN)">พยาบาลวิชาชีพ (RN)</option>
-          <option value="ผู้ช่วยเหลือคนไข้ (NA)">ผู้ช่วยเหลือคนไข้ (NA)</option>
-          <option value="พนักงานเปล">พนักงานเปล</option>
-        </select>
+        <div id="ss-new-staff-role"></div>
       </div>
       <button class="btn btn-yellow" onclick="addStaffMember()"><i class="fa-solid fa-user-plus"></i> เพิ่มรายชื่อลงฐานข้อมูล</button>
       <div id="staffListSettings" style="margin-top:12px;"></div>
@@ -500,6 +487,7 @@
   const HARDCODED_GAS_URL = 'https://script.google.com/macros/s/AKfycbx71tlr-2x1JlpNTL0gHK-XOjS5z1_JQEmyLd9RBm6vevRbtAHcuxBbCtOe15DyYNRP/exec';
 
   const DEPTS = ['ER', 'LR', 'IPD ชาย', 'IPD หญิง', 'OPD'];
+  const ROLES = ['พยาบาลวิชาชีพ (RN)', 'ผู้ช่วยเหลือคนไข้ (NA)', 'พนักงานเปล'];
   const TH_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
   const TH_MONTHS_FULL = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
   const SHIFT_TIMES = {
@@ -509,6 +497,16 @@
     'BD เช้า': '08.30 - 12.30 น.',
     'BD บ่าย': '16.30 - 20.30 น.'
   };
+  const SHIFT_OPTIONS = [
+    { value: 'ดึก', label: 'ดึก (00.30 - 08.30 น.)' },
+    { value: 'เช้า', label: 'เช้า (08.30 - 16.30 น.)' },
+    { value: 'บ่าย', label: 'บ่าย (16.30 - 00.30 น.)' },
+    { value: 'BD เช้า', label: 'BD เช้า (08.30 - 12.30 น.)' },
+    { value: 'BD บ่าย', label: 'BD บ่าย (16.30 - 20.30 น.)' }
+  ];
+  const MONTH_OPTIONS = [{ value: 'ALL', label: 'ทุกเดือน' }].concat(
+    TH_MONTHS_FULL.map((m, i) => ({ value: String(i + 1).padStart(2, '0'), label: m }))
+  );
   const DEPT_STYLES = {
     'ER': { cls: 'ER', bg: '#FFF6CC', fg: '#6B4D00' },
     'LR': { cls: 'LR', bg: '#D9F7EC', fg: '#065F46' },
@@ -536,6 +534,118 @@
     const m = parseInt(parts[1], 10) - 1;
     const d = parseInt(parts[2], 10);
     return `${String(d).padStart(2, '0')} ${TH_MONTHS[m] || ''} ${y}`;
+  }
+
+  /* ================= SEARCHABLE DROPDOWN ENGINE ================= */
+  const ssRegistry = {};
+
+  function createSearchableSelect(containerId, config) {
+    const container = document.getElementById(containerId);
+    if (!container) return null;
+
+    const inst = {
+      id: containerId,
+      options: config.options || [],
+      value: config.value !== undefined ? String(config.value) : '',
+      placeholder: config.placeholder || 'พิมพ์ค้นหา หรือเลือก...',
+      allowCustom: Boolean(config.allowCustom),
+      onChange: config.onChange || null
+    };
+    ssRegistry[containerId] = inst;
+
+    container.innerHTML = `
+      <div class="ss-wrap" id="${containerId}-wrap">
+        <div class="ss-input-wrap">
+          <input type="text" class="ss-input" id="${containerId}-input" autocomplete="off" placeholder="${inst.placeholder}" />
+          <i class="fa-solid fa-chevron-down ss-arrow"></i>
+        </div>
+        <div class="ss-menu" id="${containerId}-menu"></div>
+      </div>
+    `;
+
+    const wrap = document.getElementById(containerId + '-wrap');
+    const input = document.getElementById(containerId + '-input');
+    const menu = document.getElementById(containerId + '-menu');
+
+    function getLabelByValue(val) {
+      const found = inst.options.find(o => String(o.value) === String(val));
+      return found ? found.label : (inst.allowCustom ? val : '');
+    }
+
+    input.value = getLabelByValue(inst.value);
+
+    function renderMenu(filterText) {
+      const q = String(filterText || '').trim().toLowerCase();
+      const filtered = inst.options.filter(o =>
+        !q || String(o.label).toLowerCase().includes(q) || String(o.value).toLowerCase().includes(q)
+      );
+      if (!filtered.length) {
+        menu.innerHTML = inst.allowCustom
+          ? `<div class="ss-empty">กดใช้ข้อความ "${filterText}" ได้เลย</div>`
+          : `<div class="ss-empty">ไม่พบข้อมูลที่ค้นหา</div>`;
+        return;
+      }
+      menu.innerHTML = filtered.map(o => `
+        <div class="ss-item ${String(o.value) === String(inst.value) ? 'selected' : ''}" data-val="${String(o.value).replace(/"/g, '&quot;')}">
+          <span>${o.label}</span>
+          ${String(o.value) === String(inst.value) ? '<i class="fa-solid fa-check" style="font-size:11px;"></i>' : ''}
+        </div>
+      `).join('');
+
+      menu.querySelectorAll('.ss-item').forEach(el => {
+        el.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          const chosenVal = el.dataset.val;
+          inst.value = chosenVal;
+          input.value = getLabelByValue(chosenVal);
+          wrap.classList.remove('open');
+          playSound('click');
+          if (inst.onChange) inst.onChange(chosenVal);
+        });
+      });
+    }
+
+    input.addEventListener('focus', () => {
+      document.querySelectorAll('.ss-wrap.open').forEach(w => { if (w !== wrap) w.classList.remove('open'); });
+      wrap.classList.add('open');
+      renderMenu('');
+    });
+
+    input.addEventListener('input', () => {
+      wrap.classList.add('open');
+      if (inst.allowCustom) {
+        inst.value = input.value.trim();
+        if (inst.onChange) inst.onChange(inst.value);
+      }
+      renderMenu(input.value);
+    });
+
+    input.addEventListener('blur', () => {
+      setTimeout(() => {
+        wrap.classList.remove('open');
+        if (!inst.allowCustom) {
+          input.value = getLabelByValue(inst.value);
+        }
+      }, 150);
+    });
+
+    inst.setValue = (newVal) => {
+      inst.value = String(newVal || '');
+      input.value = getLabelByValue(inst.value);
+    };
+    inst.setOptions = (newOptions, keepValue = true) => {
+      inst.options = newOptions || [];
+      if (!keepValue && inst.options.length && !inst.allowCustom) {
+        inst.value = String(inst.options[0].value);
+      }
+      input.value = getLabelByValue(inst.value);
+    };
+
+    return inst;
+  }
+
+  function getSSValue(containerId, fallback = '') {
+    return ssRegistry[containerId] ? ssRegistry[containerId].value : fallback;
   }
 
   /* ================= SOUND ENGINE (Web Audio API) ================= */
@@ -611,6 +721,7 @@
       'IPD หญิง': 'พว.ปราณี',
       'OPD': 'พว.จินดารัตน์'
     })),
+    activeTab: 'home',
     activeDept: null,
     filterRole: 'ALL',
     respondDeptFilter: 'ALL',
@@ -620,7 +731,8 @@
     selectedCallId: null,
     linkMode: null,
     popupShownForId: null,
-    isSyncing: false
+    isSyncing: false,
+    lastDataHash: ''
   };
 
   function showToast(msg) {
@@ -641,6 +753,76 @@
     localStorage.setItem('oncall_heads', JSON.stringify(state.heads));
   }
 
+  function isUserBusy() {
+    const ae = document.activeElement;
+    if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return true;
+    if (document.querySelector('.ss-wrap.open')) return true;
+    if (state.activeTab === 'add' || state.activeTab === 'settings') return true;
+    if (state.activeTab === 'respond' && state.selectedCallId) return true;
+    return false;
+  }
+
+  function getStaffOptionsForRole(roleName) {
+    const norm = normalizeRole(roleName);
+    const matched = state.staff.filter(s => normalizeRole(s.role) === norm);
+    const list = matched.length ? matched : state.staff;
+    return list.map(s => ({ value: s.name, label: `${s.name} (${normalizeRole(s.role)})` }));
+  }
+
+  function refreshReplaceDropdown() {
+    if (!ssRegistry['ss-add-replace']) return;
+    const roleVal = getSSValue('ss-add-role', 'พยาบาลวิชาชีพ (RN)');
+    ssRegistry['ss-add-replace'].setOptions(getStaffOptionsForRole(roleVal), true);
+  }
+
+  function initStaticDropdowns() {
+    const deptOpts = DEPTS.map(d => ({ value: d, label: d }));
+    const roleOpts = ROLES.map(r => ({ value: r, label: r }));
+
+    createSearchableSelect('ss-add-dept', {
+      options: deptOpts,
+      value: state.activeDept || 'IPD ชาย',
+      placeholder: 'ค้นหาแผนกสังกัด...'
+    });
+    createSearchableSelect('ss-add-work-dept', {
+      options: deptOpts,
+      value: state.activeDept || 'IPD ชาย',
+      placeholder: 'ค้นหาสถานที่ปฏิบัติงาน...'
+    });
+    createSearchableSelect('ss-add-role', {
+      options: roleOpts,
+      value: 'พยาบาลวิชาชีพ (RN)',
+      placeholder: 'ค้นหากลุ่มบุคลากร...',
+      onChange: () => refreshReplaceDropdown()
+    });
+    createSearchableSelect('ss-add-shift', {
+      options: SHIFT_OPTIONS,
+      value: 'ดึก',
+      placeholder: 'ค้นหาเวร...'
+    });
+    createSearchableSelect('ss-add-replace', {
+      options: getStaffOptionsForRole('พยาบาลวิชาชีพ (RN)'),
+      value: '',
+      allowCustom: true,
+      placeholder: 'ค้นหาชื่อ หรือพิมพ์เอง เช่น เวรเสริม'
+    });
+    createSearchableSelect('ss-rep-month', {
+      options: MONTH_OPTIONS,
+      value: 'ALL',
+      placeholder: 'ค้นหาเดือน...'
+    });
+    createSearchableSelect('ss-rep-dept', {
+      options: [{ value: 'ALL', label: 'ทุกแผนก' }].concat(deptOpts),
+      value: 'ALL',
+      placeholder: 'ค้นหาแผนก...'
+    });
+    createSearchableSelect('ss-new-staff-role', {
+      options: roleOpts,
+      value: 'พยาบาลวิชาชีพ (RN)',
+      placeholder: 'เลือกกลุ่มบุคลากร...'
+    });
+  }
+
   async function apiPost(payload) {
     if (!isConfiguredGasUrl(state.gasUrl)) return;
     try {
@@ -653,10 +835,10 @@
     } catch (e) { console.warn('Sync error:', e); }
   }
 
-  async function syncFromCloud(showMsg = false) {
+  async function syncFromCloud(forceRender = false) {
     if (!isConfiguredGasUrl(state.gasUrl)) {
       setOnlineUI(false, 'Local Mode (ใส่ URL ในโค้ด index.html)');
-      if (showMsg) { playSound('error'); showToast('กรุณาใส่ Web App URL ในบรรทัด HARDCODED_GAS_URL'); }
+      if (forceRender) { playSound('error'); showToast('กรุณาใส่ Web App URL ในบรรทัด HARDCODED_GAS_URL'); }
       return;
     }
     if (state.isSyncing) return;
@@ -665,23 +847,40 @@
       const res = await fetch(state.gasUrl + '?t=' + Date.now());
       const json = await res.json();
       if (json.status === 'ok') {
-        state.oncalls = (json.oncalls || []).map(x => ({
+        const newCalls = (json.oncalls || []).map(x => ({
           ...x,
           role: normalizeRole(x.role),
           workDept: x.workDept || x.dept
         }));
-        if (json.settings && json.settings.staff) {
-          state.staff = json.settings.staff.map(s => ({ ...s, role: normalizeRole(s.role) }));
-        }
-        if (json.settings && json.settings.heads) state.heads = json.settings.heads;
+        const newStaff = (json.settings && json.settings.staff)
+          ? json.settings.staff.map(s => ({ ...s, role: normalizeRole(s.role) }))
+          : state.staff;
+        const newHeads = (json.settings && json.settings.heads) ? json.settings.heads : state.heads;
+
+        const newHash = JSON.stringify({ c: newCalls.map(x => x.id + x.status + x.accepterName), s: newStaff.map(x => x.id + x.name), h: newHeads });
+        const changed = newHash !== state.lastDataHash;
+        state.lastDataHash = newHash;
+
+        state.oncalls = newCalls;
+        state.staff = newStaff;
+        state.heads = newHeads;
         persistLocal();
         setOnlineUI(true, 'ซิงค์เรียลไทม์ออนไลน์');
-        renderAll();
-        if (showMsg) { playSound('click'); showToast('ซิงค์ข้อมูลล่าสุดเรียบร้อย'); }
+
+        // Re-render only when data changed AND user is not actively typing/signing
+        if (forceRender || (changed && !isUserBusy())) {
+          renderAll();
+          refreshReplaceDropdown();
+        } else if (state.activeTab === 'respond' && state.selectedCallId && !document.getElementById('sigPad')) {
+          // If opening from link and waiting for first fetch
+          renderRespondView(state.selectedCallId);
+        }
+
+        if (forceRender) { playSound('click'); showToast('ซิงค์ข้อมูลล่าสุดเรียบร้อย'); }
       }
     } catch (e) {
       setOnlineUI(false, 'ออฟไลน์ชั่วคราว (ใช้ข้อมูลแคช)');
-      if (showMsg) { playSound('error'); showToast('เชื่อมต่อฐานข้อมูลไม่สำเร็จ'); }
+      if (forceRender) { playSound('error'); showToast('เชื่อมต่อฐานข้อมูลไม่สำเร็จ'); }
     } finally {
       state.isSyncing = false;
     }
@@ -689,17 +888,21 @@
 
   function switchTab(tab) {
     playSound('click');
+    state.activeTab = tab;
     ['home', 'add', 'respond', 'reports', 'settings'].forEach(v => {
       document.getElementById('view-' + v).classList.toggle('hidden', v !== tab);
     });
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     if (tab === 'home') renderHome();
-    if (tab === 'add' && state.activeDept) {
-      document.getElementById('add-dept').value = state.activeDept;
-      document.getElementById('add-work-dept').value = state.activeDept;
+    if (tab === 'add') {
+      if (state.activeDept) {
+        if (ssRegistry['ss-add-dept']) ssRegistry['ss-add-dept'].setValue(state.activeDept);
+        if (ssRegistry['ss-add-work-dept']) ssRegistry['ss-add-work-dept'].setValue(state.activeDept);
+      }
+      refreshReplaceDropdown();
     }
     if (tab === 'reports') {
-      if (state.activeDept) document.getElementById('rep-dept').value = state.activeDept;
+      if (state.activeDept && ssRegistry['ss-rep-dept']) ssRegistry['ss-rep-dept'].setValue(state.activeDept);
       renderReports();
     }
     if (tab === 'settings') renderSettings();
@@ -712,7 +915,8 @@
 
   function getBaseUrl() { return window.location.origin + window.location.pathname; }
 
-  function openReceiptById(id, type) {
+  function openReceiptById(id, type, ev) {
+    if (ev) ev.stopPropagation();
     const item = state.oncalls.find(x => String(x.id).trim() === String(id).trim());
     if (!item) return;
     playSound('share');
@@ -862,7 +1066,7 @@
             <div style="grid-column:1/-1;"><span class="lbl">สาเหตุ</span><span class="val">${item.reason || '-'}</span></div>
           </div>
           <div class="card-actions">
-            <button class="btn-sm" style="background:#EFECE3; color:var(--charcoal);" onclick="openReceiptById('${item.id}', '${receiptType}')">
+            <button class="btn-sm" style="background:#EFECE3; color:var(--charcoal);" onclick="openReceiptById('${item.id}', '${receiptType}', event)">
               <i class="fa-solid fa-image"></i> ดูภาพ/แชร์ลิงก์
             </button>
             <button class="btn-sm" style="background:var(--charcoal); color:#FFE066;" onclick="openCallAction('${item.id}')">
@@ -875,13 +1079,15 @@
 
   function createOnCall() {
     const id = 'OC' + Date.now().toString().slice(-6);
-    const dept = document.getElementById('add-dept').value;
-    const workDept = document.getElementById('add-work-dept').value;
-    const role = document.getElementById('add-role').value;
+    const dept = getSSValue('ss-add-dept', 'IPD ชาย');
+    const workDept = getSSValue('ss-add-work-dept', dept);
+    const role = getSSValue('ss-add-role', 'พยาบาลวิชาชีพ (RN)');
     const date = document.getElementById('add-date').value || new Date().toISOString().split('T')[0];
-    const shift = document.getElementById('add-shift').value;
-    const replaceFor = document.getElementById('add-replace').value.trim();
+    const shift = getSSValue('ss-add-shift', 'ดึก');
+    const replaceInputEl = document.getElementById('ss-add-replace-input');
+    const replaceFor = (getSSValue('ss-add-replace', '') || (replaceInputEl ? replaceInputEl.value : '')).trim();
     const reason = document.getElementById('add-reason').value.trim();
+
     if (!replaceFor || !reason) {
       playSound('error');
       showToast('กรุณากรอกข้อมูลแทนใครและสาเหตุให้ครบ');
@@ -897,6 +1103,8 @@
     };
     state.oncalls.push(rec);
     state.activeDept = dept;
+    if (ssRegistry['ss-add-replace']) ssRegistry['ss-add-replace'].setValue('');
+    document.getElementById('add-reason').value = '';
     persistLocal();
     apiPost({ action: 'add_call', data: rec });
     playSound('save');
@@ -909,6 +1117,13 @@
     state.selectedCallId = String(id).trim();
     state.linkMode = null;
     switchTab('respond');
+  }
+
+  function backToRespondList() {
+    playSound('click');
+    state.selectedCallId = null;
+    state.linkMode = null;
+    renderRespondView(null);
   }
 
   let sigCanvas, sigCtx, drawing = false, hasDrawn = false;
@@ -961,7 +1176,7 @@
           const wd = x.workDept || x.dept;
           return `
             <div class="call-item dept-border-${deptClass(x.dept)}">
-              <div onclick="renderRespondView('${x.id}')" style="cursor:pointer;">
+              <div onclick="openCallAction('${x.id}')" style="cursor:pointer;">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                   <div><span class="dept-pill pill-${deptClass(x.dept)}">${x.dept}</span> <strong>${normalizeRole(x.role)}</strong></div>
                   <span class="status-badge status-${x.status}">${x.status === 'WAITING' ? 'รอตอบรับ' : 'รอหัวหน้ายืนยัน'}</span>
@@ -972,10 +1187,10 @@
                 </div>
               </div>
               <div class="card-actions">
-                <button class="btn-sm" style="background:#EFECE3; color:var(--charcoal);" onclick="openReceiptById('${x.id}', '${rType}')">
+                <button class="btn-sm" style="background:#EFECE3; color:var(--charcoal);" onclick="openReceiptById('${x.id}', '${rType}', event)">
                   <i class="fa-solid fa-share-nodes"></i> ดูภาพ/แชร์ลิงก์
                 </button>
-                <button class="btn-sm" style="background:var(--charcoal); color:#FFE066;" onclick="renderRespondView('${x.id}')">
+                <button class="btn-sm" style="background:var(--charcoal); color:#FFE066;" onclick="openCallAction('${x.id}')">
                   <i class="fa-solid fa-pen-nib"></i> ${x.status === 'WAITING' ? 'กดตอบรับ' : 'กดยืนยัน'}
                 </button>
               </div>
@@ -998,6 +1213,7 @@
       box.innerHTML = `<div class="glass-card" style="text-align:center;">
         <div style="margin-bottom:10px;">ไม่พบรายการรหัส <strong>${cleanId}</strong></div>
         <button class="btn btn-yellow" onclick="syncFromCloud(true)">ลองดึงข้อมูลใหม่อีกครั้ง</button>
+        <button class="btn btn-soft" style="margin-top:8px;" onclick="backToRespondList()">กลับหน้ารายการ</button>
       </div>`;
       return;
     }
@@ -1021,8 +1237,7 @@
       </div>`;
 
     if (item.status === 'WAITING') {
-      const roleStaff = state.staff.filter(s => normalizeRole(s.role) === normRole);
-      const options = (roleStaff.length ? roleStaff : state.staff).map(s => `<option value="${s.name}">${s.name} (${normalizeRole(s.role)})</option>`).join('');
+      const staffOpts = getStaffOptionsForRole(normRole);
       box.innerHTML = `
         <div class="glass-card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1030,7 +1245,10 @@
             <span class="status-badge status-WAITING">รอตอบรับ</span>
           </div>
           ${infoHtml}
-          <div class="form-group"><label class="form-label">เลือกชื่อผู้รับ On Call</label><select id="resp-name">${options}</select></div>
+          <div class="form-group">
+            <label class="form-label">เลือกชื่อผู้รับ On Call (พิมพ์ค้นหาได้)</label>
+            <div id="ss-resp-name"></div>
+          </div>
           <div class="form-group">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <label class="form-label">ลายมือชื่อผู้รับ</label>
@@ -1039,8 +1257,15 @@
             <div class="sig-wrap"><canvas id="sigPad" class="sig-pad"></canvas></div>
           </div>
           <button class="btn btn-dark" onclick="submitAccept('${item.id}')"><i class="fa-solid fa-check"></i> ยืนยันรับ & สร้างใบตอบรับ</button>
-          <button class="btn btn-soft" style="margin-top:8px;" onclick="openReceiptById('${item.id}', 'CALL')"><i class="fa-solid fa-image"></i> ดูภาพ/แชร์ใบเรียก On Call</button>
+          <button class="btn btn-soft" style="margin-top:8px;" onclick="openReceiptById('${item.id}', 'CALL', event)"><i class="fa-solid fa-image"></i> ดูภาพ/แชร์ใบเรียก On Call</button>
+          <button class="btn btn-soft" style="margin-top:8px;" onclick="backToRespondList()">← กลับหน้ารายการ</button>
         </div>`;
+      createSearchableSelect('ss-resp-name', {
+        options: staffOpts,
+        value: staffOpts.length ? staffOpts[0].value : '',
+        allowCustom: false,
+        placeholder: 'พิมพ์ค้นหาชื่อผู้รับ...'
+      });
       setTimeout(initSignaturePad, 60);
     } else if (item.status === 'ACCEPTED') {
       const headName = state.heads[item.dept] || '';
@@ -1060,7 +1285,8 @@
             <div class="sig-wrap"><canvas id="sigPad" class="sig-pad"></canvas></div>
           </div>
           <button class="btn btn-dark" onclick="submitHeadConfirm('${item.id}')"><i class="fa-solid fa-shield-check"></i> หัวหน้ายืนยันอนุมัติ</button>
-          <button class="btn btn-soft" style="margin-top:8px;" onclick="openReceiptById('${item.id}', 'ACCEPT')"><i class="fa-solid fa-image"></i> ดูภาพ/แชร์ใบตอบรับ On Call</button>
+          <button class="btn btn-soft" style="margin-top:8px;" onclick="openReceiptById('${item.id}', 'ACCEPT', event)"><i class="fa-solid fa-image"></i> ดูภาพ/แชร์ใบตอบรับ On Call</button>
+          <button class="btn btn-soft" style="margin-top:8px;" onclick="backToRespondList()">← กลับหน้ารายการ</button>
         </div>`;
       setTimeout(initSignaturePad, 60);
     } else {
@@ -1069,16 +1295,19 @@
           <span class="status-badge status-CONFIRMED">ยืนยันเสร็จสมบูรณ์แล้ว</span>
           <h3 style="margin:10px 0 4px;">${normRole} • ${item.dept}</h3>
           ${infoHtml}
-          <button class="btn btn-yellow" onclick="openReceiptById('${item.id}', 'ACCEPT')"><i class="fa-solid fa-share-nodes"></i> เปิดใบตอบรับ On Call (แชร์/PNG)</button>
+          <button class="btn btn-yellow" onclick="openReceiptById('${item.id}', 'ACCEPT', event)"><i class="fa-solid fa-share-nodes"></i> เปิดใบตอบรับ On Call (แชร์/PNG)</button>
+          <button class="btn btn-soft" style="margin-top:8px;" onclick="backToRespondList()">← กลับหน้ารายการ</button>
         </div>`;
     }
   }
 
   function submitAccept(id) {
+    const accepterName = getSSValue('ss-resp-name', '');
+    if (!accepterName) { playSound('error'); showToast('กรุณาเลือกชื่อผู้รับ On Call'); return; }
     if (!hasDrawn) { playSound('error'); showToast('กรุณาลงลายมือชื่อก่อนยืนยัน'); return; }
     const item = state.oncalls.find(x => String(x.id).trim() === String(id).trim());
     item.status = 'ACCEPTED';
-    item.accepterName = document.getElementById('resp-name').value;
+    item.accepterName = accepterName;
     item.accepterSign = sigCanvas.toDataURL('image/png');
     item.acceptedAt = new Date().toLocaleString('th-TH');
     state.popupShownForId = String(id).trim();
@@ -1206,8 +1435,8 @@
   }
 
   function getFilteredReportRows() {
-    const m = document.getElementById('rep-month').value;
-    const d = document.getElementById('rep-dept').value;
+    const m = getSSValue('ss-rep-month', 'ALL');
+    const d = getSSValue('ss-rep-dept', 'ALL');
     return state.oncalls
       .filter(x => {
         const okDept = d === 'ALL' || x.dept === d;
@@ -1244,7 +1473,7 @@
           <div style="font-size:12px; opacity:0.72; margin-top:2px;"><strong>แทน:</strong> ${x.replaceFor} | <strong>สาเหตุ:</strong> ${x.reason}</div>
         </div>
         <div style="margin-top:8px; display:flex; justify-content:flex-end;">
-          <button class="btn-sm" style="background:rgba(255,255,255,0.14); color:#FFE066;" onclick="openReceiptById('${x.id}', '${x.status==='WAITING'?'CALL':'ACCEPT'}')">
+          <button class="btn-sm" style="background:rgba(255,255,255,0.14); color:#FFE066;" onclick="openReceiptById('${x.id}', '${x.status==='WAITING'?'CALL':'ACCEPT'}', event)">
             <i class="fa-solid fa-share-nodes"></i> ดูภาพ/แชร์ลิงก์
           </button>
         </div>
@@ -1282,8 +1511,8 @@
     playSound('share');
     showToast('กำลังสร้างไฟล์ PDF A4 (TH Sarabun) แยกตามรายชื่อ...');
 
-    const mSel = document.getElementById('rep-month').value;
-    const dSel = document.getElementById('rep-dept').value;
+    const mSel = getSSValue('ss-rep-month', 'ALL');
+    const dSel = getSSValue('ss-rep-dept', 'ALL');
     const monthLabel = mSel === 'ALL' ? '................' : TH_MONTHS_FULL[parseInt(mSel, 10) - 1];
     const yearBE = new Date().getFullYear() + 543;
     const deptLabel = dSel === 'ALL' ? '' : ` (แผนกสังกัด ${dSel})`;
@@ -1395,7 +1624,7 @@
 
   function addStaffMember() {
     const name = document.getElementById('new-staff-name').value.trim();
-    const role = document.getElementById('new-staff-role').value;
+    const role = getSSValue('ss-new-staff-role', 'พยาบาลวิชาชีพ (RN)');
     if (!name) { playSound('error'); showToast('กรุณากรอกชื่อ-สกุล'); return; }
     const newItem = { id: 'S' + Date.now(), name, role };
     state.staff.push(newItem);
@@ -1403,6 +1632,7 @@
     persistLocal();
     apiPost({ action: 'add_staff', item: newItem });
     playSound('save');
+    refreshReplaceDropdown();
     renderSettings();
     showToast('เพิ่มรายชื่อลง Google Sheets แล้ว');
   }
@@ -1414,6 +1644,7 @@
     persistLocal();
     apiPost({ action: 'delete_staff', id: target.id || '', name: target.name });
     playSound('delete');
+    refreshReplaceDropdown();
     renderSettings();
     showToast('ลบรายชื่อออกจาก Google Sheets แล้ว');
   }
@@ -1422,7 +1653,7 @@
     renderHome();
     renderReports();
     renderSettings();
-    if (!document.getElementById('view-respond').classList.contains('hidden')) {
+    if (state.activeTab === 'respond') {
       renderRespondView(state.selectedCallId);
     }
   }
@@ -1437,9 +1668,11 @@
     };
   });
 
-  // Init & Real-time Auto Sync
+  // Init & Smooth Smart Sync
   updateSoundIcon();
+  initStaticDropdowns();
   document.getElementById('add-date').value = new Date().toISOString().split('T')[0];
+
   const params = new URLSearchParams(window.location.search);
   const linkId = params.get('id');
   state.linkMode = params.get('mode') || null;
@@ -1453,9 +1686,9 @@
     syncFromCloud(false);
   }
 
-  setInterval(() => syncFromCloud(false), 15000);
+  setInterval(() => syncFromCloud(false), 20000);
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) syncFromCloud(false);
+    if (!document.hidden && !isUserBusy()) syncFromCloud(false);
   });
 </script>
 </body>
